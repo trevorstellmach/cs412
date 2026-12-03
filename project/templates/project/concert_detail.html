@@ -1,0 +1,13 @@
+<!-- project/concert_detail.html -->
+ {% extends 'project/base.html' %}
+
+ {% block content %}
+    <h3>{{concert.artist}}</h3>
+    Opener: {{concert.opener}}
+    {{concert.venue}}
+    {{concert.date}}
+    {{concert.rating}}
+    {{concert.notes}}
+    {{concert.companions}}
+    {{concert.get_all_photos}}
+ {% endblock %}

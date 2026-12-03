@@ -1,0 +1,36 @@
+<!-- project/index.html -->
+{% extends 'project/base.html' %}
+
+{% block content %}
+    <a href="{% url 'create_concert_form' %}">Add Concert</a>
+    <div class="row">
+        <table>
+            <tr>
+                <th>Artist</th>
+                <th>Opener</th>
+                <th>Venue</th>
+                <th>Rating</th>
+                <th>Date</th>
+                <th>Notes</th>
+                <th>Companions</th>
+            </tr>
+    
+            {% for c in concerts %}
+                {% if not c.is_upcoming %}
+                <tr>
+                    <td><a href="{% url 'concert' c.pk %}">{{c.artist}}</a></td>
+                    <td>{{c.opener}}</td>
+                    <td>{{c.venue}}</td>
+                    <td>{{c.rating}}</td>
+                    <td>{{c.date}}</td>
+                    <td>{{c.notes}}</td>
+                    <td>{{c.companions}}</td>
+                </tr>
+                {% endif %}
+            {% endfor %}
+    
+        </table>
+    
+    </div>
+{% endblock %}
+

@@ -1,0 +1,20 @@
+<!-- project/base.html -->
+{% load static %}
+
+<html>
+
+<head>
+    <title>Concert Tracker</title>
+</head>
+
+<body>
+    <header>
+        <h1>Concert Tracker</h1>
+        <a href="{% url 'home' %}">Home</a>
+    </header>
+    {% block content %}
+
+    {% endblock %}
+</body>
+
+</html>

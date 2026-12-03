@@ -41,6 +41,11 @@ class Concert(models.Model):
         """defines string representation"""
         return f'{self.artist} at {self.venue} on {self.date}'
 
+    def get_all_photos(self):
+        """returns all photo objects attributed to this concert"""
+        photos = Photo.objects.filter(concert=self)
+        return photos
+
 class Photo(models.Model):
     """Photo model"""
     concert = models.ForeignKey(Concert, on_delete=models.CASCADE)
