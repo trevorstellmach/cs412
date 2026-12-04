@@ -28,7 +28,11 @@ class ConcertDetailView(DetailView):
     template_name = "project/concert_detail.html"
     context_object_name = "concert"
 
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        photos = 
+class SavedConcertListView(ListView):
+    """View to display list of saved upcoming concerts"""
+
+    model = Concert
+    template_name = "project/saved.html"
+    context_object_name = "concerts"
+
 

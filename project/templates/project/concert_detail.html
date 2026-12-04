@@ -2,12 +2,14 @@
  {% extends 'project/base.html' %}
 
  {% block content %}
-    <h3>{{concert.artist}}</h3>
-    Opener: {{concert.opener}}
-    {{concert.venue}}
-    {{concert.date}}
-    {{concert.rating}}
-    {{concert.notes}}
-    {{concert.companions}}
-    {{concert.get_all_photos}}
- {% endblock %}
+   <h3>{{concert.artist}}</h3>
+   Opener: {{concert.opener}}
+   {{concert.venue}}
+   {{concert.date}}
+   {{concert.rating}}
+   {{concert.notes}}
+   {{concert.companions}}
+   {% for photo in concert.get_all_photos %}
+      <img src="{{ photo.image.url }}" alt="">
+   {% endfor %}
+{% endblock %}

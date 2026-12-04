@@ -1,0 +1,29 @@
+<!-- project/saved.html -->
+ {% extends 'project/base.html' %}
+
+{% block content %}
+<h1>Saved Concerts</h1>
+<div class="row">
+    <table>
+        <tr>
+            <th>Artist</th>
+            <th>Opener</th>
+            <th>Venue</th>
+            <th>Date</th>
+        </tr>
+
+        {% for c in concerts %}
+        {% if c.is_upcoming %}
+        <tr>
+            <td><a href="{% url 'concert' c.pk %}">{{c.artist}}</a></td>
+            <td>{{c.opener}}</td>
+            <td>{{c.venue}}</td>
+            <td>{{c.date}}</td>
+        </tr>
+        {% endif %}
+        {% endfor %}
+
+    </table>
+
+</div>
+{% endblock %}
