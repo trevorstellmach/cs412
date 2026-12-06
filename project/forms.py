@@ -11,3 +11,17 @@ class CreateConcertForm(forms.ModelForm):
     class Meta:
         model = Concert
         fields = ['artist', 'opener', 'venue', 'rating', 'date', 'notes', 'companions']
+
+class CreateArtistForm(forms.ModelForm):
+    """form to create artist instance"""
+
+    class Meta:
+        model = Artist
+        fields = ['name', 'genre']
+
+class CreateVenueForm(forms.ModelForm):
+    """form to create venue instance"""
+
+    class Meta:
+        model = Venue
+        fields = ['name', 'city', 'state']

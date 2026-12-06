@@ -15,6 +15,8 @@ urlpatterns = [
     path('concert/<int:pk>', ConcertDetailView.as_view(), name="concert"), # concert detail
     path('saved', SavedConcertListView.as_view(), name="saved"), # saved concerts
     path('concert/<int:pk>/delete', DeleteConcertView.as_view(), name="delete_concert"), # delete concert
+    path('create_artist', ArtistCreateView.as_view(), name="create_artist_form"), # create artist form
+    path('create_venue', VenueCreateView.as_view(), name="create_venue_form"), # create venue form
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
 

@@ -3,13 +3,12 @@
 
 {% block content %}
     <a href="{% url 'create_concert_form' %}">Add Concert</a>
-    <table>
-        <form action="{% url 'home' %}" method="GET">
-    
+    <form action="{% url 'home' %}" method="GET">
+        <table>
             <tr>
                 <th>Artist:</th>
                 <td>
-                    <input type="text" name="artist" list="artists" autocomplete="off" {% if selected_artist %}value={{selected_artist}}{% endif %}>
+                    <input type="text" name="artist" list="artists" autocomplete="off" {% if selected_artist %}value="{{selected_artist}}"{% endif %}>
                     <datalist id="artists">
                         {% for artist in artists %}
                         <option value="{{ artist.name }}"></option>
@@ -21,7 +20,7 @@
             <tr>
                 <th>Opener:</th>
                 <td>
-                    <input type="text" name="opener" list="artists" autocomplete="off" {% if selected_opener %}value={{selected_opener}}{% endif %}>
+                    <input type="text" name="opener" list="artists" autocomplete="off" {% if selected_opener %}value="{{selected_opener}}"{% endif %}>
                     <datalist id="artists">
                         {% for artist in artists %}
                         <option value="{{ artist.name }}"></option>
@@ -33,7 +32,7 @@
             <tr>
                 <th>Venue:</th>
                 <td>
-                    <input type="text" name="venue" list="venue-options" autocomplete="off" {% if selected_venue %}value={{selected_venue}}{% endif %}>
+                    <input type="text" name="venue" list="venue-options" autocomplete="off" {% if selected_venue %}value="{{selected_venue}}"{% endif %}>
                     <datalist id="venue-options">
                         {% for venue in venues %}
                         <option value="{{ venue.name }}"></option>
@@ -65,9 +64,8 @@
                 <td><input type="submit"></td>
                 <td><a href="{% url 'home' %}">Clear</a></td>
             </tr>
-    
-        </form>
-    </table>
+        </table>
+    </form>
     <div class="row">
         <table>
             <tr>

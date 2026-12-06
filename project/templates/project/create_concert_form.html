@@ -3,6 +3,8 @@
 
  {% block content %}
     <h2>Create Concert</h1>
+    <a href="{% url 'create_artist_form' %}">Add Artist</a>
+    <a href="{% url 'create_venue_form' %}">Add Venue</a>
     <form action="{% url 'create_concert_form' %}" method="POST" enctype="multipart/form-data">
         {% csrf_token %}
         <div class="post-fields">

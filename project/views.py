@@ -54,7 +54,7 @@ class ConcertListView(ListView):
         if 'venue' in self.request.GET:
             venue = self.request.GET['venue']
             if venue:
-                concerts = concerts.filter(venue__name=opener)
+                concerts = concerts.filter(venue__name=venue)
 
         if 'rating' in self.request.GET:
             rating = self.request.GET['rating']
@@ -91,7 +91,32 @@ class ConcertCreateView(CreateView):
 
         # go to home
         return reverse('home')
+    
+class ArtistCreateView(CreateView):
+    """View to create artist record"""
 
+    form_class = CreateArtistForm
+    template_name = "project/create_artist_form.html"
+
+    def get_success_url(self):
+        """URL to redirect to after making concert"""
+
+        # go to home
+        return reverse('home')
+
+class VenueCreateView(CreateView):
+    """View to create venue record"""
+
+    form_class = CreateVenueForm
+    template_name = "project/create_venue_form.html"
+
+    def get_success_url(self):
+        """URL to redirect to after making concert"""
+
+        # go to home
+        return reverse('home')
+
+    
 
 class ConcertDetailView(DetailView):
     """View to see specific concert record"""
