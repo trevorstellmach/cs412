@@ -4,6 +4,7 @@
 
 from django.shortcuts import render
 from django.views.generic import *
+from django.urls import reverse
 from .models import *
 from .forms import *
 
@@ -15,11 +16,82 @@ class ConcertListView(ListView):
     template_name = "project/index.html"
     context_object_name = "concerts"
 
+    def get_context_data(self, **kwargs):
+        """returns data to be used in template"""
+
+        context = super().get_context_data(**kwargs)
+        context["artists"] = Artist.objects.all()
+        context["venues"] = Venue.objects.all()
+
+        # get active filters from url
+        context["selected_artist"] = self.request.GET.get("artist")
+        context["selected_opener"] = self.request.GET.get("opener")
+        context["selected_venue"] = self.request.GET.get("venue")
+        context["selected_rating"] = self.request.GET.get("rating")
+
+        print(context["selected_rating"])
+
+        return context
+
+
+    def get_queryset(self):
+        """returns queryset to be displayed on page"""
+        concerts = super().get_queryset()
+
+        print(self.request.GET)
+
+        # look for filters in url
+        if 'artist' in self.request.GET:
+            artist_act = self.request.GET['artist']
+            if artist_act:
+                concerts = concerts.filter(artist__name=artist_act)
+
+        if 'opener' in self.request.GET:
+            opener = self.request.GET['opener']
+            if opener:
+                concerts = concerts.filter(opener__name=opener)
+
+        if 'venue' in self.request.GET:
+            venue = self.request.GET['venue']
+            if venue:
+                concerts = concerts.filter(venue__name=opener)
+
+        if 'rating' in self.request.GET:
+            rating = self.request.GET['rating']
+            if rating:
+                concerts = concerts.filter(rating=rating)
+
+        return concerts
+
 class ConcertCreateView(CreateView):
     """View to create new Concert instance"""
 
     form_class = CreateConcertForm
     template_name = "project/create_concert_form.html"
+
+    def form_valid(self, form):
+        """handles form submission"""
+
+        response = super().form_valid(form)
+
+        files = self.request.FILES.getlist('image')
+        caption = self.request.POST.get("caption", "")
+        print("MY FILES: ", files)
+        for img in files:
+            Photo.objects.create(
+                concert = self.object,
+                image = img,
+                caption = caption,
+            )
+
+        return response
+
+    def get_success_url(self):
+        """URL to redirect to after making concert"""
+
+        # go to home
+        return reverse('home')
+
 
 class ConcertDetailView(DetailView):
     """View to see specific concert record"""
@@ -34,5 +106,15 @@ class SavedConcertListView(ListView):
     model = Concert
     template_name = "project/saved.html"
     context_object_name = "concerts"
+
+class DeleteConcertView(DeleteView):
+    """View to delete concert instance"""
+
+    model = Concert
+    template_name = "project/delete_concert_form.html"
+
+    def get_success_url(self):
+        """provide URL to return to after deleting concert"""
+        return reverse('home')
 
 

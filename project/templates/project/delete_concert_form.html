@@ -1,0 +1,14 @@
+<!-- project/delete_concert_form.html -->
+ {% extends 'project/base.html' %}
+
+ {% block content %}
+<div class="delete-form">
+    <form action="" method="POST">
+        {% csrf_token %}
+        <input type="submit" value="Confirm Delete">
+    </form>
+    <form action="{% url 'home' %}" method="GET">
+        <input type="submit" value="Cancel">
+    </form>
+</div>
+ {% endblock %}

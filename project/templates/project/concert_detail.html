@@ -12,4 +12,5 @@
    {% for photo in concert.get_all_photos %}
       <img src="{{ photo.image.url }}" alt="">
    {% endfor %}
+   <a href="{% url 'delete_concert' concert.pk %}">Delete</a>
 {% endblock %}

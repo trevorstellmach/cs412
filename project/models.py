@@ -27,7 +27,6 @@ class Venue(models.Model):
 
 class Concert(models.Model):
     """Concert model"""
-    user = models.ForeignKey(User,on_delete=models.CASCADE)
     artist = models.ForeignKey(Artist, on_delete=models.CASCADE, related_name='concerts')
     opener = models.ForeignKey(Artist, on_delete=models.CASCADE)
     venue = models.ForeignKey(Venue, on_delete=models.CASCADE)
