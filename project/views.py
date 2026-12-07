@@ -7,6 +7,8 @@ from django.views.generic import *
 from django.urls import reverse
 from .models import *
 from .forms import *
+import requests
+from .api import *
 
 class ConcertListView(ListView):
     """View to display list of concerts"""
@@ -212,5 +214,27 @@ class ConcertLogView(UpdateView):
     def get_success_url(self):
         """provides url to redirect to upon update"""
         return reverse("home")
+
+class ConcertSearchView(TemplateView):
+    """Search upcoming concerts by artist or location"""
+
+    template_name = "project/concert_search.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        artist = self.request.GET.get("artist", "").strip()
+        city = self.request.GET.get("city", "").strip()
+        state = self.request.GET.get("state", "").strip()
+
+        context.update(artist=artist, city=city, state=state, results=[])
+
+        if artist or city:
+            try:
+                context["results"] = search_concerts(artist, city, state)
+            except requests.RequestException:
+                context["error"] = "Couldn't load concerts. Try again."
+
+        return context
+
 
 

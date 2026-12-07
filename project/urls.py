@@ -19,6 +19,8 @@ urlpatterns = [
     path('create_venue', VenueCreateView.as_view(), name="create_venue_form"), # create venue form
     path("concerts/<int:pk>/log/", views.ConcertLogView.as_view(), name="log_concert"), # log saved concert
     path('artists', ArtistListView.as_view(), name="artist_list"), # all artists
+    path('search', ConcertSearchView.as_view(), name="search"), # search for concerts
+    
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
 
