@@ -5,17 +5,22 @@
 
 <head>
     <title>Concert Tracker</title>
+    <link rel="stylesheet" href="{% static 'project-styles.css' %}">
 </head>
 
 <body>
     <header>
-        <h1>Concert Tracker</h1>
-        <a href="{% url 'home' %}">Home</a>
-        <a href="{% url 'saved' %}">Saved</a>
+        <h1><a href="{% url 'home' %}">Concert Tracker</a></h1>
+        <nav aria-label="Main navigation">
+            <a href="{% url 'home' %}">Concert Log</a>
+            <a href="{% url 'saved' %}">Saved</a>
+            <a href="{% url 'artist_list' %}">Artists</a>
+        </nav>
     </header>
-    {% block content %}
-
-    {% endblock %}
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
 </body>
 
 </html>

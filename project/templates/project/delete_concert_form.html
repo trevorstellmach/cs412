@@ -1,14 +1,15 @@
 <!-- project/delete_concert_form.html -->
- {% extends 'project/base.html' %}
+{% extends 'project/base.html' %}
 
- {% block content %}
-<div class="delete-form">
+{% block content %}
+<section class="delete-confirmation">
+    <p class="eyebrow">Permanent action</p>
+    <h2>Delete this concert?</h2>
+    <p>{{ concert.artist }} at {{ concert.venue }} on {{ concert.date }}</p>
     <form action="" method="POST">
         {% csrf_token %}
         <input type="submit" value="Confirm Delete">
+        <a class="button-link secondary" href="{% url 'concert' concert.pk %}">Cancel</a>
     </form>
-    <form action="{% url 'home' %}" method="GET">
-        <input type="submit" value="Cancel">
-    </form>
-</div>
- {% endblock %}
+</section>
+{% endblock %}

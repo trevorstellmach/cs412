@@ -2,28 +2,39 @@
  {% extends 'project/base.html' %}
 
 {% block content %}
-<h1>Saved Concerts</h1>
-<div class="row">
-    <table>
-        <tr>
-            <th>Artist</th>
-            <th>Opener</th>
-            <th>Venue</th>
-            <th>Date</th>
-        </tr>
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Upcoming performances</p>
+        <h2>Saved Concerts</h2>
+    </div>
+</section>
+<section class="concert-list">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Artist</th>
+                    <th>Opener</th>
+                    <th>Venue</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
 
-        {% for c in concerts %}
-        {% if c.is_upcoming %}
-        <tr>
-            <td><a href="{% url 'concert' c.pk %}">{{c.artist}}</a></td>
-            <td>{{c.opener}}</td>
-            <td>{{c.venue}}</td>
-            <td>{{c.date}}</td>
-        </tr>
-        {% endif %}
-        {% endfor %}
+            {% for c in concerts %}
+            {% if c.is_upcoming %}
+            <tr>
+                <td><a href="{% url 'concert' c.pk %}">{{c.artist}}</a></td>
+                <td>{{c.opener}}</td>
+                <td>{{c.venue}}</td>
+                <td>{{c.date}}</td>
+                <td><a href="{% url 'log_concert' c.pk %}">Add to Log</a></td>
+            </tr>
+            {% endif %}
+            {% endfor %}
+            </tbody>
 
-    </table>
-
-</div>
+        </table>
+    </div>
+</section>
 {% endblock %}

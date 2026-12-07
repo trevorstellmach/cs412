@@ -2,8 +2,17 @@
 {% extends 'project/base.html' %}
 
 {% block content %}
-    <a href="{% url 'create_concert_form' %}">Add Concert</a>
-    <form action="{% url 'home' %}" method="GET">
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Past performances</p>
+        <h2>Concert Log</h2>
+    </div>
+    <a class="button-link" href="{% url 'create_concert_form' %}">Add Concert</a>
+</section>
+
+<section class="filter-panel">
+    <h3>Filter concerts</h3>
+    <form class="filter-form" action="{% url 'home' %}" method="GET">
         <table>
             <tr>
                 <th>Artist:</th>
@@ -61,22 +70,42 @@
             </tr>
 
             <tr>
-                <td><input type="submit"></td>
-                <td><a href="{% url 'home' %}">Clear</a></td>
+                <th>Sort By:</th>
+                <td>
+                    <select name="sort_by" id="sort_by">
+                        <option value="-date" {% if "-date" == selected_sorting %}selected{% endif %}>Most Recent</option>
+                        <option value="date" {% if "date" == selected_sorting %}selected{% endif %}>Least Recent</option>
+                        <option value="-rating" {% if "-rating" == selected_sorting %}selected{% endif %}>Highest Rated</option>
+                        <option value="rating" {% if "rating" == selected_sorting %}selected{% endif %}>Lowest Rated</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2" class="form-actions">
+                    <input type="submit" value="Apply Filters">
+                    <a class="button-link secondary" href="{% url 'home' %}">Clear</a>
+                </td>
             </tr>
         </table>
     </form>
-    <div class="row">
+</section>
+
+<section class="concert-list">
+    <div class="table-wrap">
         <table>
-            <tr>
-                <th>Artist</th>
-                <th>Opener</th>
-                <th>Venue</th>
-                <th>Rating</th>
-                <th>Date</th>
-                <th>Notes</th>
-                <th>Companions</th>
-            </tr>
+            <thead>
+                <tr>
+                    <th>Artist</th>
+                    <th>Opener</th>
+                    <th>Venue</th>
+                    <th>Rating</th>
+                    <th>Date</th>
+                    <th>Notes</th>
+                    <th>Companions</th>
+                </tr>
+            </thead>
+            <tbody>
     
             {% for c in concerts %}
                 {% if not c.is_upcoming %}
@@ -91,9 +120,9 @@
                 </tr>
                 {% endif %}
             {% endfor %}
-    
+            </tbody>
         </table>
-    
     </div>
+</section>
 {% endblock %}
 

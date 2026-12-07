@@ -1,21 +1,28 @@
 <!-- project/create_concert.html -->
- {% extends 'project/base.html' %}
+{% extends 'project/base.html' %}
 
- {% block content %}
-    <h2>Create Concert</h1>
-    <a href="{% url 'create_artist_form' %}">Add Artist</a>
-    <a href="{% url 'create_venue_form' %}">Add Venue</a>
-    <form action="{% url 'create_concert_form' %}" method="POST" enctype="multipart/form-data">
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">New memory</p>
+        <h2>Create Concert</h2>
+    </div>
+    <div class="heading-actions">
+        <a class="button-link secondary" href="{% url 'create_artist_form' %}">Add Artist</a>
+        <a class="button-link secondary" href="{% url 'create_venue_form' %}">Add Venue</a>
+    </div>
+</section>
+<form class="model-form" action="{% url 'create_concert_form' %}" method="POST" enctype="multipart/form-data">
         {% csrf_token %}
         <div class="post-fields">
             <table>
                 {{form.as_table}}
             </table>
-            <strong>Image File: </strong><input type="file" multiple name="image" value="Image">
-            <strong>Caption: </strong><input type="text" name="caption">
+            <label for="concert-image">Image Files</label>
+            <input id="concert-image" type="file" multiple name="image">
+            <label for="concert-caption">Caption</label>
+            <input id="concert-caption" type="text" name="caption">
         </div>
-
-        <input type="submit" value="submit">
+        <input type="submit" value="Create Concert">
     </form>
-
- {% endblock %}
+{% endblock %}

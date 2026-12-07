@@ -1,0 +1,38 @@
+<!-- project/artist_list.html -->
+<!-- project/index.html -->
+{% extends 'project/base.html' %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Every artist</p>
+        <h2>Artist Log</h2>
+    </div>
+</section>
+
+
+
+<section class="concert-list">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Artist</th>
+                    <th>Genre</th>
+                    <th>Times Seen</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                {% for a in artists %}
+                <tr>
+                    <td>{{a.name}}</td>
+                    <td>{{a.genre}}</td>
+                    <td>{{a.times_seen}}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

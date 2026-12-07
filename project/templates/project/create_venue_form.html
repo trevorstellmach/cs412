@@ -2,16 +2,19 @@
 {% extends 'project/base.html' %}
 
 {% block content %}
-<h2>Add Venue</h1>
-    <form action="{% url 'create_venue_form' %}" method="POST">
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Concert details</p>
+        <h2>Add Venue</h2>
+    </div>
+</section>
+<form class="model-form" action="{% url 'create_venue_form' %}" method="POST">
         {% csrf_token %}
         <div class="post-fields">
             <table>
                 {{form.as_table}}
             </table>
         </div>
-
-        <input type="submit" value="submit">
+        <input type="submit" value="Create Venue">
     </form>
-
-    {% endblock %}
+{% endblock %}

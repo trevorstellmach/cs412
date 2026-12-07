@@ -15,6 +15,12 @@ class Artist(models.Model):
         """defines string representation"""
         return f'{self.name}'
 
+    def times_seen(self):
+        """returns number of times seen in concert"""
+        past = Concert.objects.filter(is_upcoming=False)
+        return past.filter(artist=self).count() + past.filter(opener=self).count()
+    
+
 class Venue(models.Model):
     """Venue model"""
     name = models.TextField(blank=False)
@@ -28,10 +34,10 @@ class Venue(models.Model):
 class Concert(models.Model):
     """Concert model"""
     artist = models.ForeignKey(Artist, on_delete=models.CASCADE, related_name='concerts')
-    opener = models.ForeignKey(Artist, on_delete=models.CASCADE)
+    opener = models.ForeignKey(Artist, null=True, blank=True, on_delete=models.SET_NULL, related_name="opening_concerts")
     venue = models.ForeignKey(Venue, on_delete=models.CASCADE)
     rating = models.PositiveSmallIntegerField(null=True, blank=True)
-    date = models.DateField(blank=True)
+    date = models.DateField(blank=False)
     notes = models.TextField(blank=True)
     companions = models.TextField(blank=True)
     is_upcoming = models.BooleanField(default=False)

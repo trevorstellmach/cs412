@@ -8,7 +8,6 @@ from django.urls import reverse
 from .models import *
 from .forms import *
 
-# Create your views here.
 class ConcertListView(ListView):
     """View to display list of concerts"""
 
@@ -22,14 +21,14 @@ class ConcertListView(ListView):
         context = super().get_context_data(**kwargs)
         context["artists"] = Artist.objects.all()
         context["venues"] = Venue.objects.all()
+        print(context["artists"])
 
         # get active filters from url
         context["selected_artist"] = self.request.GET.get("artist")
         context["selected_opener"] = self.request.GET.get("opener")
         context["selected_venue"] = self.request.GET.get("venue")
         context["selected_rating"] = self.request.GET.get("rating")
-
-        print(context["selected_rating"])
+        context["selected_sorting"] = self.request.GET.get("sort_by")
 
         return context
 
@@ -61,7 +60,31 @@ class ConcertListView(ListView):
             if rating:
                 concerts = concerts.filter(rating=rating)
 
+        # handle sorting
+        concerts = concerts.order_by('-date')
+        if 'sort_by' in self.request.GET:
+            sort = self.request.GET['sort_by']
+            if sort:
+                concerts = concerts.order_by(sort)
+
         return concerts
+
+class ArtistListView(ListView):
+    """View to display all saved artists"""
+
+    model = Artist
+    template_name = "project/artist_list"
+    context_object_name = "artists"
+
+    def get_queryset(self):
+        """limit to artists of past concerts"""
+
+        headliners = Artist.objects.filter(concerts__is_upcoming=False)
+        openers = Artist.objects.filter(opening_concerts__is_upcoming=False)
+
+        seen_artists = headliners.union(openers).order_by("name")
+        return seen_artists
+
 
 class ConcertCreateView(CreateView):
     """View to create new Concert instance"""
@@ -74,9 +97,12 @@ class ConcertCreateView(CreateView):
 
         response = super().form_valid(form)
 
+        # pull files from django
         files = self.request.FILES.getlist('image')
         caption = self.request.POST.get("caption", "")
         print("MY FILES: ", files)
+
+        # create Photo object for each added file
         for img in files:
             Photo.objects.create(
                 concert = self.object,
@@ -102,7 +128,7 @@ class ArtistCreateView(CreateView):
         """URL to redirect to after making concert"""
 
         # go to home
-        return reverse('home')
+        return reverse('create_concert_form')
 
 class VenueCreateView(CreateView):
     """View to create venue record"""
@@ -114,9 +140,8 @@ class VenueCreateView(CreateView):
         """URL to redirect to after making concert"""
 
         # go to home
-        return reverse('home')
+        return reverse('create_concert_form')
 
-    
 
 class ConcertDetailView(DetailView):
     """View to see specific concert record"""
@@ -141,5 +166,51 @@ class DeleteConcertView(DeleteView):
     def get_success_url(self):
         """provide URL to return to after deleting concert"""
         return reverse('home')
+
+class ConcertLogView(UpdateView):
+    form_class = CreateConcertForm
+    template_name = "project/create_concert_form.html"
+
+    def get_queryset(self):
+        """limits queryset to upcoming concerts"""
+        return Concert.objects.filter(is_upcoming=True)
+
+    def get_initial(self):
+        """fill in create concert form with info from previously logged concert"""
+        initial = super().get_initial()
+        concert = self.object
+        initial["artist_name"] = concert.artist.name
+        initial["venue_name"] = concert.venue.name
+        if concert.opener:
+            initial["opener_name"] = concert.opener.name
+        else: ""
+        return initial
+
+    def get_context_data(self, **kwargs):
+        """provides context for create concert form"""
+        context = super().get_context_data(**kwargs)
+        context["artists"] = Artist.objects.all()
+        context["venues"] = Venue.objects.all()
+        return context
+
+    def form_valid(self, form):
+        """handles form upon submission"""
+
+        # update 'upcoming' state
+        form.instance.is_upcoming = False
+        response = super().form_valid(form)
+
+        # account for image uploads
+        for img in self.request.FILES.getlist("image"):
+            Photo.objects.create(
+                concert=self.object,
+                image=img,
+                caption=self.request.POST.get("caption", ""),
+            )
+        return response
+
+    def get_success_url(self):
+        """provides url to redirect to upon update"""
+        return reverse("home")
 
 

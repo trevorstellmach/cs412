@@ -1,16 +1,37 @@
 <!-- project/concert_detail.html -->
- {% extends 'project/base.html' %}
+{% extends 'project/base.html' %}
 
- {% block content %}
-   <h3>{{concert.artist}}</h3>
-   Opener: {{concert.opener}}
-   {{concert.venue}}
-   {{concert.date}}
-   {{concert.rating}}
-   {{concert.notes}}
-   {{concert.companions}}
-   {% for photo in concert.get_all_photos %}
-      <img src="{{ photo.image.url }}" alt="">
-   {% endfor %}
-   <a href="{% url 'delete_concert' concert.pk %}">Delete</a>
+{% block content %}
+<article class="concert-detail">
+    <section class="detail-heading">
+        <p class="eyebrow">{{ concert.date }}</p>
+        <h2>{{ concert.artist }}</h2>
+        {% if concert.rating %}
+        <span class="rating">{{ concert.rating }} / 10</span>
+        {% endif %}
+    </section>
+
+    <dl class="detail-grid">
+        <div><dt>Opener</dt><dd>{{ concert.opener }}</dd></div>
+        <div><dt>Venue</dt><dd>{{ concert.venue }}</dd></div>
+        <div><dt>Date</dt><dd>{{ concert.date }}</dd></div>
+        <div><dt>Rating</dt><dd>{{ concert.rating|default:"Not rated" }}</dd></div>
+        <div><dt>Notes</dt><dd>{{ concert.notes|default:"No notes" }}</dd></div>
+        <div><dt>Companions</dt><dd>{{ concert.companions|default:"None listed" }}</dd></div>
+    </dl>
+
+    {% if concert.get_all_photos %}
+    <section class="photo-gallery">
+        <h3>Photos</h3>
+        {% for photo in concert.get_all_photos %}
+        <figure>
+            <img src="{{ photo.image.url }}" alt="{{ photo.caption|default:concert.artist }}">
+            {% if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}
+        </figure>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    <a class="button-link danger" href="{% url 'delete_concert' concert.pk %}">Delete Concert</a>
+</article>
 {% endblock %}
