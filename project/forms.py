@@ -18,6 +18,10 @@ class CreateArtistForm(forms.ModelForm):
     class Meta:
         model = Artist
         fields = ['name', 'genre']
+        widgets = {
+            'name': forms.TextInput(),
+            'genre': forms.TextInput(),
+        }
 
 class CreateVenueForm(forms.ModelForm):
     """form to create venue instance"""
@@ -25,3 +29,8 @@ class CreateVenueForm(forms.ModelForm):
     class Meta:
         model = Venue
         fields = ['name', 'city', 'state']
+        widgets = {
+            'name': forms.TextInput(),
+            'city': forms.TextInput(),
+            'state': forms.TextInput(),
+        }

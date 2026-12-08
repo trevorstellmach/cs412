@@ -89,15 +89,61 @@ class ArtistListView(ListView):
         return seen_artists
 
 
+# class ConcertCreateView(View):
+
+#     model = Concert
+#     template_name = "project/create_concert_form.html"
+
+#     def get_context_data(self, **kwargs):
+#         """returns data to be used in template"""
+
+#         context = super().get_context_data(**kwargs)
+#         context["artists"] = Artist.objects.all()
+#         context["venues"] = Venue.objects.all()
+#         return context
+
+#     def post(self, request):
+#         data = request.POST
+
+#         if "existing_artist" in data:
+#             artist = data["existing_artist"]
+
+#         if "new_artist" in data:
+#             artist = data.get("new_artist", "")
+
+
+
+
+
+#         Concert.objects.create(
+#             artist=artist,
+#             opener=opener,
+#             venue=venue,
+#             date=date,
+#             is_upcoming=True,
+#         )
+
+
+        
+
 class ConcertCreateView(CreateView):
     """View to create new Concert instance"""
 
     form_class = CreateConcertForm
     template_name = "project/create_concert_form.html"
+    is_upcoming = False
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context.setdefault("artist_form", CreateArtistForm())   # new artist form
+        context.setdefault("venue_form", CreateVenueForm())     # new venue form
+        return context
 
     def form_valid(self, form):
         """handles form submission"""
 
+        # sets is_upcoming based on which create concert link was clicked
+        form.instance.is_upcoming = self.is_upcoming
         response = super().form_valid(form)
 
         # pull files from django
@@ -118,8 +164,7 @@ class ConcertCreateView(CreateView):
     def get_success_url(self):
         """URL to redirect to after making concert"""
 
-        # go to home
-        return reverse('home')
+        return reverse('saved' if self.is_upcoming else 'home')
     
 class ArtistCreateView(CreateView):
     """View to create artist record"""

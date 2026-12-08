@@ -7,16 +7,14 @@
         <p class="eyebrow">New memory</p>
         <h2>Create Concert</h2>
     </div>
-    <div class="heading-actions">
-        <a class="button-link secondary" href="{% url 'create_artist_form' %}">Add Artist</a>
-        <a class="button-link secondary" href="{% url 'create_venue_form' %}">Add Venue</a>
-    </div>
 </section>
-<form class="model-form" action="{% url 'create_concert_form' %}" method="POST" enctype="multipart/form-data">
+
+<section class="concert-creation-layout">
+    <form class="model-form concert-main-form" action="" method="POST" enctype="multipart/form-data">
         {% csrf_token %}
         <div class="post-fields">
             <table>
-                {{form.as_table}}
+                {{ form.as_table }}
             </table>
             <label for="concert-image">Image Files</label>
             <input id="concert-image" type="file" multiple name="image">
@@ -25,4 +23,40 @@
         </div>
         <input type="submit" value="Create Concert">
     </form>
+
+    <aside class="concert-creation-sidebar" aria-label="Create artist or venue">
+        <section>
+            <h3>Add Artist</h3>
+            <form class="model-form compact-model-form" action="{% url 'create_artist_form' %}" method="POST">
+                {% csrf_token %}
+                {{ artist_form.non_field_errors }}
+                <label for="artist-name">Name</label>
+                <input id="artist-name" type="text" name="name" value="{{ artist_form.name.value|default_if_none:'' }}" required>
+                {{ artist_form.name.errors }}
+                <label for="artist-genre">Genre</label>
+                <input id="artist-genre" type="text" name="genre" value="{{ artist_form.genre.value|default_if_none:'' }}">
+                {{ artist_form.genre.errors }}
+                <input type="submit" value="Create Artist">
+            </form>
+        </section>
+
+        <section>
+            <h3>Add Venue</h3>
+            <form class="model-form compact-model-form" action="{% url 'create_venue_form' %}" method="POST">
+                {% csrf_token %}
+                {{ venue_form.non_field_errors }}
+                <label for="venue-name">Name</label>
+                <input id="venue-name" type="text" name="name" value="{{ venue_form.name.value|default_if_none:'' }}" required>
+                {{ venue_form.name.errors }}
+                <label for="venue-city">City</label>
+                <input id="venue-city" type="text" name="city" value="{{ venue_form.city.value|default_if_none:'' }}" required>
+                {{ venue_form.city.errors }}
+                <label for="venue-state">State</label>
+                <input id="venue-state" type="text" name="state" value="{{ venue_form.state.value|default_if_none:'' }}" required>
+                {{ venue_form.state.errors }}
+                <input type="submit" value="Create Venue">
+            </form>
+        </section>
+    </aside>
+</section>
 {% endblock %}

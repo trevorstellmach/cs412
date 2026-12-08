@@ -38,3 +38,38 @@ class DeleteConcertViewTests(TestCase):
         self.assertTrue(Artist.objects.filter(pk=self.opener.pk).exists())
         self.assertTrue(Concert.objects.filter(pk=other_concert.pk).exists())
         self.assertFalse(Artist.objects.filter(pk=self.headliner.pk).exists())
+
+
+class ConcertCreateViewTests(TestCase):
+    def setUp(self):
+        self.artist = Artist.objects.create(name="Artist")
+        self.venue = Venue.objects.create(name="Venue", city="Town", state="CA")
+
+    def concert_form_data(self):
+        return {
+            "artist": self.artist.pk,
+            "opener": "",
+            "venue": self.venue.pk,
+            "rating": "",
+            "date": "2026-12-10",
+            "notes": "",
+            "companions": "",
+        }
+
+    def test_create_from_saved_page_saves_upcoming_concert(self):
+        response = self.client.post(
+            reverse("create_upcoming_concert_form"),
+            self.concert_form_data(),
+        )
+
+        self.assertRedirects(response, reverse("saved"))
+        self.assertTrue(Concert.objects.get().is_upcoming)
+
+    def test_create_from_log_saves_past_concert(self):
+        response = self.client.post(
+            reverse("create_concert_form"),
+            self.concert_form_data(),
+        )
+
+        self.assertRedirects(response, reverse("home"))
+        self.assertFalse(Concert.objects.get().is_upcoming)

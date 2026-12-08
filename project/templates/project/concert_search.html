@@ -28,7 +28,7 @@
         </div>
         <div class="concert-info">
             <p class="concert-label">Headliner</p>
-            <h3>{{ r.artist }}</h3>
+            <h3><a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.artist }}</a></h3>
             {% if r.opener %}
             <p class="concert-support">with {{ r.opener }}</p>
             {% endif %}

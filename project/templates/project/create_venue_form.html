@@ -1,5 +1,5 @@
 <!-- project/create_venue_form.html -->
-{% extends 'project/base.html' %}
+{% comment %} {% extends 'project/base.html' %} {% endcomment %}
 
 {% block content %}
 <section class="page-heading">
@@ -12,7 +12,7 @@
         {% csrf_token %}
         <div class="post-fields">
             <table>
-                {{form.as_table}}
+                {{venue_form.as_table}}
             </table>
         </div>
         <input type="submit" value="Create Venue">

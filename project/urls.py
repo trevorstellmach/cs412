@@ -12,6 +12,7 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('', ConcertListView.as_view(), name="home"), # all logged concerts
     path('create_concert', ConcertCreateView.as_view(), name="create_concert_form"), # create concert form
+    path('create_upcoming_concert', ConcertCreateView.as_view(is_upcoming=True), name="create_upcoming_concert_form"), # create upcoming concert
     path('concert/<int:pk>', ConcertDetailView.as_view(), name="concert"), # concert detail
     path('saved', SavedConcertListView.as_view(), name="saved"), # saved concerts
     path('concert/<int:pk>/delete', DeleteConcertView.as_view(), name="delete_concert"), # delete concert

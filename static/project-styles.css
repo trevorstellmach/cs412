@@ -246,6 +246,44 @@ input[type="radio"] {
     padding: 1.25rem;
 }
 
+.inline-create-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.inline-create-panel summary {
+    width: fit-content;
+    list-style: none;
+    cursor: pointer;
+}
+
+.inline-create-panel summary::-webkit-details-marker {
+    display: none;
+}
+
+.inline-create-panel[open] summary {
+    margin-bottom: 0.75rem;
+}
+
+.inline-create-panel .model-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+.inline-create-panel .model-form p {
+    min-width: 0;
+    margin: 0;
+}
+
+.inline-create-panel .model-form button {
+    grid-column: 1 / -1;
+    justify-self: start;
+}
+
 /* The filter form is a table in the markup; lay it out as a grid */
 .filter-form table,
 .filter-form tbody {
@@ -346,6 +384,46 @@ input[type="radio"] {
 
 /* ---------- Create forms ---------- */
 
+.concert-creation-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(230px, 0.8fr);
+    align-items: start;
+    gap: 1rem;
+}
+
+.concert-creation-layout .concert-main-form {
+    width: 100%;
+    max-width: none;
+}
+
+.concert-creation-sidebar {
+    display: grid;
+    gap: 1rem;
+}
+
+.concert-creation-sidebar h3 {
+    margin-bottom: 0.5rem;
+}
+
+.concert-creation-sidebar .compact-model-form {
+    display: grid;
+    gap: 0.4rem;
+    max-width: none;
+    padding: 1rem;
+}
+
+.compact-model-form label {
+    margin-top: 0.2rem;
+    font-size: 0.9rem;
+}
+
+.compact-model-form input[type="submit"] {
+    justify-self: start;
+    margin-top: 0.5rem;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.85rem;
+}
+
 .model-form {
     max-width: 640px;
     padding: 1.5rem;
@@ -414,6 +492,7 @@ input[type="radio"] {
 }
 
 .saved-concert-card {
+    position: relative;
     display: grid;
     grid-template-columns: 5.5rem minmax(0, 1fr) auto;
     align-items: center;
@@ -424,6 +503,7 @@ input[type="radio"] {
     border-top: 4px solid var(--sage);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
+    cursor: pointer;
 }
 
 .concert-date {
@@ -464,6 +544,19 @@ input[type="radio"] {
     text-decoration: none;
 }
 
+.concert-info h3 a::after {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    content: "";
+}
+
+.concert-info h3 a:focus-visible::after {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: var(--radius);
+}
+
 .concert-info h3 a:hover {
     color: var(--accent);
 }
@@ -493,6 +586,8 @@ input[type="radio"] {
 }
 
 .concert-actions {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -706,6 +801,12 @@ input[type="radio"] {
 }
 
 /* ---------- Small screens ---------- */
+
+@media (max-width: 760px) {
+    .concert-creation-layout {
+        grid-template-columns: 1fr;
+    }
+}
 
 @media (max-width: 600px) {
     h2 {
