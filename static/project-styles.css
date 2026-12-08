@@ -1,281 +1,673 @@
+/* Concert Tracker: casual, earthy, minimal */
+
 :root {
-    --ink: #172126;
-    --muted: #617076;
-    --paper: #f7f3e9;
-    --panel: #fffdf7;
-    --line: #d9d1bf;
-    --accent: #9e4d31;
-    --accent-dark: #743626;
-    --success: #315c48;
+    /* Main: sand. Accents: terracotta and sage. */
+    --ink: #3a2f26;
+    --muted: #695a4b;
+    --bg: #e9dcc6;
+    --card: #fbf5ea;
+    --line: #d9c8ac;
+    --soft: #f1e6d2;
+    --accent: #a44a2a;
+    --accent-dark: #843a1f;
+    --sage: #56694a;
+    --sage-soft: #dde2cc;
+
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(58, 47, 38, 0.08);
+    --head-font: "Fredoka", "Trebuchet MS", sans-serif;
+    --body-font: "Nunito", system-ui, sans-serif;
 }
 
-* {
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
 body {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 32px 24px 64px;
-    background: var(--paper);
+    margin: 0;
+    background: var(--bg);
     color: var(--ink);
-    font-family: Georgia, "Times New Roman", serif;
-    line-height: 1.55;
+    font-family: var(--body-font);
+    line-height: 1.5;
 }
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-family: var(--head-font);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: 2rem;
+}
+
+h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.9rem;
+}
+
+a {
+    color: var(--accent);
+    font-weight: 700;
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: var(--accent-dark);
+}
+
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* ---------- Header ---------- */
 
 header {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 16px;
-    margin-bottom: 32px;
-    padding: 18px 0;
-    border-top: 3px solid var(--ink);
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem max(1.25rem, calc((100% - 1080px) / 2));
+    background: var(--card);
     border-bottom: 1px solid var(--line);
 }
 
 header h1 {
-    margin: 0 auto 0 0;
-    font-size: clamp(1.8rem, 4vw, 3rem);
-    letter-spacing: 0.08em;
-}
-
-header nav {
-    display: flex;
-    gap: 8px;
-}
-
-header nav a {
-    padding: 8px 12px;
-    border: 1px solid var(--ink);
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 1.5rem;
 }
 
 header h1 a {
-    border: 0;
     color: var(--ink);
     text-decoration: none;
 }
 
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+nav a {
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+nav a:hover {
+    background: var(--soft);
+}
+
 main {
-    min-width: 0;
+    max-width: 1112px;
+    margin: 0 auto;
+    padding: 2rem 1rem 4rem;
+}
+
+/* ---------- Page headings ---------- */
+
+.page-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
 }
 
 .eyebrow {
-    margin: 0 0 4px;
-    color: var(--accent);
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-}
-
-.page-heading,
-.detail-heading {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 20px;
-    margin-bottom: 22px;
-    padding-bottom: 14px;
-    border-bottom: 2px solid var(--ink);
-}
-
-.page-heading h2,
-.detail-heading h2 {
-    margin: 0;
-    font-size: clamp(1.8rem, 4vw, 3rem);
+    display: inline-block;
+    margin: 0 0 0.4rem;
+    padding: 0.1rem 0.7rem;
+    border-radius: 999px;
+    background: var(--line);
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 800;
 }
 
 .heading-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 0.5rem;
 }
 
-.button-link {
+/* ---------- Buttons ---------- */
+
+.button-link,
+input[type="submit"],
+input[type="file"]::file-selector-button {
     display: inline-block;
-    padding: 9px 14px;
-    border: 1px solid var(--accent);
+    padding: 0.55rem 1.2rem;
+    border: 2px solid var(--accent);
+    border-radius: 999px;
     background: var(--accent);
     color: #fff;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
+    font: 800 0.95rem var(--body-font);
     text-decoration: none;
-    text-transform: uppercase;
+    cursor: pointer;
 }
 
-.button-link:hover {
+.button-link:hover,
+input[type="submit"]:hover {
     background: var(--accent-dark);
+    border-color: var(--accent-dark);
     color: #fff;
-    text-decoration: none;
 }
 
-.button-link.secondary {
+.button-link.secondary,
+input[type="file"]::file-selector-button {
+    background: transparent;
+    color: var(--accent);
+}
+
+.button-link.secondary:hover {
+    background: var(--soft);
+    color: var(--accent-dark);
+}
+
+.button-link.danger,
+.delete-confirmation input[type="submit"] {
+    background: var(--ink);
     border-color: var(--ink);
+    color: #fff;
+}
+
+.button-link.danger,
+.delete-confirmation input[type="submit"] {
     background: transparent;
     color: var(--ink);
 }
 
-.button-link.secondary:hover {
+.button-link.danger:hover,
+.delete-confirmation input[type="submit"]:hover {
     background: var(--ink);
     color: #fff;
 }
 
-.button-link.danger {
-    border-color: #85372c;
-    background: #85372c;
-}
+/* ---------- Form controls ---------- */
 
-h2,
-h3 {
-    color: var(--ink);
-    letter-spacing: 0.04em;
-}
-
-a {
-    color: var(--accent-dark);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-}
-
-a:hover {
-    color: var(--accent);
-}
-
-form {
-    margin: 20px 0 28px;
-}
-
-form table,
-.table-wrap table {
+input:not([type="submit"], [type="hidden"], [type="checkbox"], [type="radio"], [type="file"]),
+select,
+textarea {
     width: 100%;
-    border-collapse: collapse;
-    background: var(--panel);
+    padding: 0.55rem 0.8rem;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    background: #fffcf6;
+    color: var(--ink);
+    font: 1rem var(--body-font);
 }
 
-form table th,
-form table td,
-.table-wrap table th,
-.table-wrap table td {
-    padding: 10px 12px;
+select[multiple] {
+    min-height: 7rem;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: var(--accent);
+}
+
+/* ---------- Cards ---------- */
+
+.filter-panel,
+.table-wrap,
+.model-form,
+.detail-heading,
+.delete-confirmation,
+.search-form,
+.empty-state {
+    background: var(--card);
     border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+/* ---------- Filters and search ---------- */
+
+.filter-panel {
+    margin-bottom: 1.5rem;
+    padding: 1.25rem;
+}
+
+/* The filter form is a table in the markup; lay it out as a grid */
+.filter-form table,
+.filter-form tbody {
+    display: block;
+    width: 100%;
+}
+
+.filter-form tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 0.9rem;
+}
+
+.filter-form tr {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.filter-form th {
     text-align: left;
-    vertical-align: top;
+    font-size: 0.85rem;
+    color: var(--muted);
 }
 
-form table th,
-.table-wrap table th {
-    background: var(--ink);
-    color: var(--panel);
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 0.78rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+.filter-form td {
+    padding: 0;
 }
 
-form table tr:nth-child(even) td,
-.table-wrap table tbody tr:nth-child(even) td {
-    background: rgba(217, 209, 191, 0.18);
+.filter-form tr:last-child {
+    grid-column: 1 / -1;
 }
+
+.filter-form .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.search-form {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+}
+
+.search-form input[type="text"] {
+    flex: 1;
+    min-width: 0;
+}
+
+/* ---------- Data tables ---------- */
 
 .table-wrap {
     overflow-x: auto;
 }
 
-.filter-panel,
-.concert-list,
-.model-form,
-.concert-detail,
-.delete-confirmation {
-    margin-bottom: 28px;
+.table-wrap table {
+    width: 100%;
+    border-collapse: collapse;
 }
 
-.filter-panel {
-    padding: 18px;
-    border: 1px solid var(--line);
-    background: var(--panel);
-}
-
-.filter-panel h3 {
-    margin: 0 0 10px;
-}
-
-.filter-form {
-    margin: 0;
-}
-
-.form-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.form-actions input[type="submit"] {
-    margin-top: 0;
-}
-
-.concert-list {
-    overflow: hidden;
-}
-
-.detail-heading {
-    align-items: center;
-}
-
-.rating {
-    padding: 8px 12px;
-    border: 1px solid var(--accent);
-    color: var(--accent-dark);
-    font-family: Arial, Helvetica, sans-serif;
-    font-weight: 700;
-}
-
-.detail-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin: 0 0 28px;
-    border-top: 1px solid var(--line);
-    border-left: 1px solid var(--line);
-}
-
-.detail-grid div {
-    min-height: 92px;
-    padding: 14px;
-    border-right: 1px solid var(--line);
+.table-wrap th,
+.table-wrap td {
+    padding: 0.8rem 1rem;
+    text-align: left;
+    vertical-align: middle;
     border-bottom: 1px solid var(--line);
 }
 
-.detail-grid dt {
-    margin-bottom: 5px;
+.table-wrap th {
+    background: var(--soft);
+    font-family: var(--head-font);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.table-wrap tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.table-wrap tbody tr:hover {
+    background: var(--soft);
+}
+
+.table-wrap td form {
+    margin: 0;
+}
+
+.table-wrap td input[type="submit"] {
+    padding: 0.3rem 0.9rem;
+    font-size: 0.85rem;
+}
+
+.table-wrap .nowrap {
+    white-space: nowrap;
+}
+
+/* ---------- Create forms ---------- */
+
+.model-form {
+    max-width: 640px;
+    padding: 1.5rem;
+}
+
+.model-form table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.model-form th,
+.model-form td {
+    display: block;
+    text-align: left;
+}
+
+.model-form th {
+    margin-bottom: 0.25rem;
+}
+
+.model-form td {
+    margin-bottom: 1rem;
+}
+
+.model-form label {
+    font-weight: 800;
+}
+
+.post-fields>label {
+    display: block;
+    margin: 1rem 0 0.25rem;
+}
+
+.model-form>input[type="submit"] {
+    margin-top: 1.25rem;
+}
+
+.model-form .helptext {
+    display: block;
     color: var(--muted);
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 0.72rem;
+    font-size: 0.85rem;
+}
+
+.errorlist,
+.error-message {
+    margin: 0 0 0.5rem;
+    padding: 0.5rem 0.9rem;
+    list-style: none;
+    border-radius: 10px;
+    background: var(--soft);
+    color: var(--ink);
     font-weight: 700;
+}
+
+.empty-state {
+    padding: 2rem;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* ---------- Saved concerts ---------- */
+
+.saved-concerts {
+    display: grid;
+    gap: 1rem;
+}
+
+.saved-concert-card {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.25rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--sage);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.concert-date {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    width: 5.5rem;
+    min-height: 6.25rem;
+    border-radius: 11px;
+    background: var(--sage-soft);
+    color: var(--ink);
+    line-height: 1.1;
+}
+
+.concert-date strong {
+    font-family: var(--head-font);
+    font-size: 2.25rem;
+}
+
+.concert-month,
+.concert-year {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+.concert-info {
+    min-width: 0;
+}
+
+.concert-info h3 {
+    margin: 0.15rem 0 0.25rem;
+    font-size: 1.35rem;
+}
+
+.concert-info h3 a {
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.concert-info h3 a:hover {
+    color: var(--accent);
+}
+
+.concert-label {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
 
+.concert-support,
+.concert-venue {
+    margin: 0.15rem 0 0;
+}
+
+.concert-support {
+    color: var(--muted);
+}
+
+.concert-venue {
+    margin-top: 0.55rem;
+    font-size: 0.92rem;
+    font-weight: 800;
+}
+
+.concert-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.55rem;
+    text-align: center;
+}
+
+.concert-remove {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.concert-remove:hover {
+    color: var(--accent-dark);
+}
+
+.concert-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+}
+
+.concert-comments {
+    margin: 0.75rem 0 0;
+    max-width: 44rem;
+    color: var(--ink);
+    font-size: 0.92rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.concert-meta span,
+.rating-card {
+    display: inline-block;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background: var(--soft);
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 800;
+}
+
+.rating-card {
+    background: var(--sage);
+    color: #fffcf6;
+    white-space: nowrap;
+}
+
+.rating-card.unrated {
+    background: var(--soft);
+    color: var(--muted);
+}
+
+.search-results .concert-date {
+    min-height: 6.25rem;
+}
+
+.artist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+}
+
+.artist-card {
+    display: grid;
+    grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.85rem;
+    min-height: 8rem;
+    padding: 1.1rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.artist-monogram {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    background: var(--sage);
+    color: #fffcf6;
+    font-family: var(--head-font);
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.artist-details {
+    min-width: 0;
+}
+
+.artist-details h3 {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.artist-details p {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.times-seen {
+    display: grid;
+    text-align: right;
+}
+
+.times-seen strong {
+    color: var(--accent);
+    font-family: var(--head-font);
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.times-seen span {
+    margin-top: 0.25rem;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 800;
+}
+
+/* ---------- Concert detail ---------- */
+
+.detail-heading {
+    margin-bottom: 1rem;
+    padding: 1.5rem;
+    border-top: 4px solid var(--accent);
+}
+
+.rating {
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding: 0.2rem 0.9rem;
+    border-radius: 999px;
+    background: var(--soft);
+    font-weight: 800;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin: 0 0 2rem;
+}
+
+.detail-grid div {
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius);
+    background: var(--soft);
+}
+
+.detail-grid dt {
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
 .detail-grid dd {
     margin: 0;
+    overflow-wrap: anywhere;
 }
 
 .photo-gallery {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-    margin: 28px 0;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
 }
 
 .photo-gallery h3 {
     grid-column: 1 / -1;
-    margin-bottom: 0;
+    margin: 0;
 }
 
 .photo-gallery figure {
@@ -283,165 +675,134 @@ form table tr:nth-child(even) td,
 }
 
 .photo-gallery img {
+    display: block;
     width: 100%;
-    max-width: none;
-    margin: 0 0 8px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius);
 }
 
 .photo-gallery figcaption {
+    margin-top: 0.35rem;
     color: var(--muted);
     font-size: 0.9rem;
 }
 
+/* ---------- Delete confirmation ---------- */
+
 .delete-confirmation {
-    max-width: 620px;
-    margin: 48px auto;
-    padding: 28px;
-    border: 1px solid var(--line);
-    border-top: 4px solid #85372c;
-    background: var(--panel);
+    max-width: 520px;
+    margin: 2rem auto;
+    padding: 2rem;
     text-align: center;
+    border-top: 4px solid var(--ink);
 }
 
 .delete-confirmation form {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 10px;
+    gap: 0.6rem;
 }
 
-.delete-confirmation input[type="submit"] {
-    margin-top: 0;
-    background: #85372c;
-}
+/* ---------- Small screens ---------- */
 
-input,
-select,
-textarea {
-    width: 100%;
-    max-width: 420px;
-    min-height: 38px;
-    padding: 8px 10px;
-    border: 1px solid #aaa28f;
-    border-radius: 2px;
-    background: #fff;
-    color: var(--ink);
-    font-family: Georgia, "Times New Roman", serif;
-}
-
-input[type="submit"],
-input[type="file"] {
-    width: auto;
-}
-
-input[type="submit"] {
-    min-height: 40px;
-    margin-top: 12px;
-    padding: 8px 18px;
-    border: 0;
-    background: var(--accent);
-    color: #fff;
-    font-family: Arial, Helvetica, sans-serif;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    cursor: pointer;
-}
-
-input[type="submit"]:hover {
-    background: var(--accent-dark);
-}
-
-.post-fields {
-    margin-bottom: 16px;
-    padding: 18px;
-    border: 1px solid var(--line);
-    background: var(--panel);
-}
-
-.post-fields table {
-    margin-bottom: 18px;
-}
-
-.post-fields table th {
-    width: 180px;
-    background: transparent;
-    color: var(--ink);
-}
-
-.post-fields strong,
-.post-fields label,
-.post-fields input,
-.post-fields textarea {
-    display: block;
-}
-
-.post-fields strong,
-.post-fields label {
-    margin: 14px 0 6px;
-}
-
-img {
-    max-width: min(100%, 600px);
-    height: auto;
-    display: block;
-    margin: 24px 0;
-    border: 1px solid var(--line);
-    box-shadow: 8px 8px 0 rgba(23, 33, 38, 0.08);
-}
-
-.errorlist {
-    margin: 8px 0;
-    padding: 8px 12px;
-    border-left: 4px solid #a32626;
-    background: #fff1ed;
-    list-style: none;
-}
-
-@media (max-width: 700px) {
-    body {
-        padding: 20px 14px 48px;
+@media (max-width: 600px) {
+    h2 {
+        font-size: 1.6rem;
     }
 
-    header {
-        align-items: flex-start;
-        flex-wrap: wrap;
+    .table-wrap th,
+    .table-wrap td {
+        padding: 0.65rem 0.75rem;
     }
 
-    header h1 {
-        width: 100%;
-        margin: 0 0 4px;
-    }
-
-    header nav {
-        width: 100%;
-    }
-
-    .page-heading,
-    .detail-heading {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .detail-grid,
-    .photo-gallery {
-        grid-template-columns: 1fr;
-    }
-
-    form table,
     .table-wrap table {
-        font-size: 0.9rem;
+        min-width: 560px;
     }
 
-    form table th,
-    form table td,
-    .table-wrap table th,
-    .table-wrap table td {
-        padding: 8px;
+    .saved-concert-card {
+        grid-template-columns: 4.25rem minmax(0, 1fr);
+        gap: 0.9rem;
     }
 
-    input,
-    select,
-    textarea {
-        max-width: none;
+    .concert-date {
+        width: 4.25rem;
+        min-height: 5.5rem;
     }
+
+    .concert-date strong {
+        font-size: 1.85rem;
+    }
+
+    .concert-actions {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        justify-content: flex-end;
+        align-items: center;
+        border-top: 1px solid var(--line);
+        padding-top: 0.75rem;
+    }
+}
+
+/* ---------- Accent color ---------- */
+
+/* Sage: header, table headings, labels and ratings */
+header {
+    background: var(--sage);
+    border-bottom: 0;
+}
+
+header h1 a,
+header h1 a:hover,
+nav a {
+    color: #fffcf6;
+}
+
+nav a:hover {
+    background: var(--sage-soft);
+    color: var(--ink);
+}
+
+header a:focus-visible {
+    outline-color: #fffcf6;
+}
+
+.table-wrap th,
+.eyebrow,
+.rating {
+    background: var(--sage-soft);
+    color: var(--ink);
+}
+
+.eyebrow {
+    background: var(--sage);
+    color: #fffcf6;
+}
+
+.detail-heading {
+    border-top-color: var(--sage);
+}
+
+/* Terracotta: buttons and links (set by --accent), plus errors */
+.errorlist,
+.error-message {
+    color: var(--accent-dark);
+    border: 1px solid var(--accent);
+}
+
+.button-link.danger,
+.delete-confirmation input[type="submit"] {
+    border-color: var(--accent-dark);
+    color: var(--accent-dark);
+}
+
+.button-link.danger:hover,
+.delete-confirmation input[type="submit"]:hover {
+    background: var(--accent-dark);
+    color: #fffcf6;
+}
+
+.delete-confirmation {
+    border-top-color: var(--accent);
 }

@@ -20,7 +20,8 @@ urlpatterns = [
     path("concerts/<int:pk>/log/", views.ConcertLogView.as_view(), name="log_concert"), # log saved concert
     path('artists', ArtistListView.as_view(), name="artist_list"), # all artists
     path('search', ConcertSearchView.as_view(), name="search"), # search for concerts
-    
+    path('save_concert', ConcertSaveView.as_view(), name="save_concert"), # save concert
+
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
 

@@ -1,36 +1,66 @@
 <!-- project/concert_search.html -->
- {% extends 'project/base.html' %}
+{% extends 'project/base.html' %}
 
- {% block content %}
-<h2>Find Upcoming Concerts</h2>
-<form action="{% url 'search' %}" method="GET">
-    <input type="text" name="artist" placeholder="Artist" value="{{ artist }}">
-    <input type="text" name="city" placeholder="City (optional)" value="{{ city }}">
-    <input type="text" name="state" placeholder="State" maxlength="2" value="{{ state }}">
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Discover shows</p>
+        <h2>Find Upcoming Concerts</h2>
+    </div>
+</section>
+
+<form class="search-form" action="{% url 'search' %}" method="GET">
+    <input type="text" name="artist" placeholder="Search by artist" value="{{ artist }}" aria-label="Artist">
     <input type="submit" value="Search">
 </form>
 
-{% if error %}<p>{{ error }}</p>{% endif %}
-
-{% if results %}
-<table>
-    <tr>
-        <th>Artist</th>
-        <th>Opener</th>
-        <th>Venue</th>
-        <th>Date</th>
-    </tr>
-    {% for r in results %}
-    <tr>
-        <td>{{ r.artist }}</td>
-        <td>{{ r.opener|default:"—" }}</td>
-        <td>{{ r.venue }}, {{ r.city }} {{ r.state }}</td>
-        <td>{{ r.date }}</td>
-    </tr>
-    {% endfor %}
-</table>
-{% elif artist or city %}
-<p>No results.</p>
+{% if error %}
+<p class="error-message">{{ error }}</p>
 {% endif %}
+
+<section class="saved-concerts search-results" aria-label="Concert search results">
+    {% for r in results %}
+    <article class="saved-concert-card">
+        <div class="concert-date" aria-label="{{ r.date }}">
+            <span class="concert-month">{{ r.month }}</span>
+            <strong>{{ r.day }}</strong>
+            <span class="concert-year">{{ r.year }}</span>
+        </div>
+        <div class="concert-info">
+            <p class="concert-label">Headliner</p>
+            <h3>{{ r.artist }}</h3>
+            {% if r.opener %}
+            <p class="concert-support">with {{ r.opener }}</p>
+            {% endif %}
+            <p class="concert-venue">{{ r.venue }} &middot; {{ r.city }}{% if r.state %}, {{ r.state }}{% endif %}</p>
+        </div>
+        <div class="concert-actions">
+            <a class="button-link secondary" href="{{ r.url }}" target="_blank" rel="noopener">Get Tickets</a>
+            <form action="{% url 'save_concert' %}" method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="artist" value="{{ r.artist }}">
+                <input type="hidden" name="opener" value="{{ r.opener }}">
+                <input type="hidden" name="venue" value="{{ r.venue }}">
+                <input type="hidden" name="city" value="{{ r.city }}">
+                <input type="hidden" name="state" value="{{ r.state }}">
+                <input type="hidden" name="date" value="{{ r.date }}">
+                <input type="submit" value="Save Concert">
+            </form>
+        </div>
+    </article>
+    {% empty %}
+        {% if artist %}
+        <div class="empty-state">
+            <h3>No concerts found</h3>
+            <p>Try a different artist name or spelling.</p>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <h3>Search for a show</h3>
+            <p>Enter an artist to find upcoming performances.</p>
+        </div>
+        {% endif %}
+    {% endfor %}
+</section>
 {% endblock %}
 

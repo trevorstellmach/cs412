@@ -1,5 +1,3 @@
-<!-- project/artist_list.html -->
-<!-- project/index.html -->
 {% extends 'project/base.html' %}
 
 {% block content %}
@@ -10,29 +8,24 @@
     </div>
 </section>
 
-
-
-<section class="concert-list">
-    <div class="table-wrap">
-        <table>
-            <thead>
-                <tr>
-                    <th>Artist</th>
-                    <th>Genre</th>
-                    <th>Times Seen</th>
-                </tr>
-            </thead>
-            <tbody>
-
-                {% for a in artists %}
-                <tr>
-                    <td>{{a.name}}</td>
-                    <td>{{a.genre}}</td>
-                    <td>{{a.times_seen}}</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+<section class="artist-grid" aria-label="Artists">
+    {% for a in artists %}
+    <article class="artist-card">
+        <div class="artist-monogram" aria-hidden="true">{{ a.name|first|upper }}</div>
+        <div class="artist-details">
+            <h3>{{ a.name }}</h3>
+            <p>{{ a.genre|default:"Genre not listed" }}</p>
+        </div>
+        <div class="times-seen">
+            <strong>{{ a.times_seen }}</strong>
+            <span>{% if a.times_seen == 1 %}time seen{% else %}times seen{% endif %}</span>
+        </div>
+    </article>
+    {% empty %}
+    <div class="empty-state">
+        <h3>No artists in your log yet</h3>
+        <p>Artists from past concerts will appear here.</p>
     </div>
+    {% endfor %}
 </section>
 {% endblock %}

@@ -91,38 +91,45 @@
     </form>
 </section>
 
-<section class="concert-list">
-    <div class="table-wrap">
-        <table>
-            <thead>
-                <tr>
-                    <th>Artist</th>
-                    <th>Opener</th>
-                    <th>Venue</th>
-                    <th>Rating</th>
-                    <th>Date</th>
-                    <th>Notes</th>
-                    <th>Companions</th>
-                </tr>
-            </thead>
-            <tbody>
-    
-            {% for c in concerts %}
-                {% if not c.is_upcoming %}
-                <tr>
-                    <td><a href="{% url 'concert' c.pk %}">{{c.artist}}</a></td>
-                    <td>{{c.opener}}</td>
-                    <td>{{c.venue}}</td>
-                    <td>{{c.rating}}</td>
-                    <td>{{c.date}}</td>
-                    <td>{{c.notes}}</td>
-                    <td>{{c.companions}}</td>
-                </tr>
-                {% endif %}
-            {% endfor %}
-            </tbody>
-        </table>
+<section class="saved-concerts concert-log" aria-label="Logged concerts">
+    {% for c in concerts %}
+    <article class="saved-concert-card">
+        <div class="concert-date" aria-label="{{ c.date|date:'F j, Y' }}">
+            <span class="concert-month">{{ c.date|date:"M"|upper }}</span>
+            <strong>{{ c.date|date:"j" }}</strong>
+            <span class="concert-year">{{ c.date|date:"Y" }}</span>
+        </div>
+        <div class="concert-info">
+            <p class="concert-label">Headliner</p>
+            <h3><a href="{% url 'concert' c.pk %}">{{ c.artist }}</a></h3>
+            {% if c.opener %}
+            <p class="concert-support">with {{ c.opener }}</p>
+            {% endif %}
+            <p class="concert-venue">{{ c.venue }}{% if c.venue.city %} &middot; {{ c.venue.city }}{% if c.venue.state %}, {{ c.venue.state }}{% endif %}{% endif %}</p>
+            {% if c.notes %}
+            <p class="concert-comments">{{ c.notes }}</p>
+            {% endif %}
+            {% if c.companions %}
+            <div class="concert-meta">
+                <span>With {{ c.companions }}</span>
+            </div>
+            {% endif %}
+        </div>
+        <div class="concert-actions">
+            {% if c.rating %}
+            <span class="rating-card">{{ c.rating }} / 10</span>
+            {% else %}
+            <span class="rating-card unrated">Not rated</span>
+            {% endif %}
+        </div>
+    </article>
+    {% empty %}
+    <div class="empty-state">
+        <h3>No concerts in your log yet</h3>
+        <p>Add a past show to start tracking the performances you've seen.</p>
+        <a class="button-link" href="{% url 'create_concert_form' %}">Add Concert</a>
     </div>
+    {% endfor %}
 </section>
 {% endblock %}
 

@@ -2,7 +2,8 @@
 # Author: Trevor Stellmach, tstell@bu.edu (12/1/26)
 # Description: defines view classes for project
 
-from django.shortcuts import render
+from django.shortcuts import redirect, render
+from django.utils.dateparse import parse_date
 from django.views.generic import *
 from django.urls import reverse
 from .models import *
@@ -37,7 +38,7 @@ class ConcertListView(ListView):
 
     def get_queryset(self):
         """returns queryset to be displayed on page"""
-        concerts = super().get_queryset()
+        concerts = super().get_queryset().filter(is_upcoming=False)
 
         print(self.request.GET)
 
@@ -75,7 +76,7 @@ class ArtistListView(ListView):
     """View to display all saved artists"""
 
     model = Artist
-    template_name = "project/artist_list"
+    template_name = "project/artist_list.html"
     context_object_name = "artists"
 
     def get_queryset(self):
@@ -158,12 +159,27 @@ class SavedConcertListView(ListView):
     model = Concert
     template_name = "project/saved.html"
     context_object_name = "concerts"
+    queryset = Concert.objects.filter(is_upcoming=True).order_by("date")
 
 class DeleteConcertView(DeleteView):
     """View to delete concert instance"""
 
     model = Concert
     template_name = "project/delete_concert_form.html"
+
+    def form_valid(self, form):
+        """delete artists only when no remaining concerts reference them"""
+        # capture both roles before deleting the concert removes its references.
+        artist_ids = {self.object.artist_id, self.object.opener_id}
+        artist_ids.discard(None)
+
+        response = super().form_valid(form)
+        for artist in Artist.objects.filter(pk__in=artist_ids):
+            # keep artists still used as a headliner or opener elsewhere.
+            if not artist.concerts.exists() and not artist.opening_concerts.exists():
+                artist.delete()
+
+        return response
 
     def get_success_url(self):
         """provide URL to return to after deleting concert"""
@@ -221,20 +237,54 @@ class ConcertSearchView(TemplateView):
     template_name = "project/concert_search.html"
 
     def get_context_data(self, **kwargs):
+        """provide context variables to be used in template"""
         context = super().get_context_data(**kwargs)
         artist = self.request.GET.get("artist", "").strip()
-        city = self.request.GET.get("city", "").strip()
-        state = self.request.GET.get("state", "").strip()
 
-        context.update(artist=artist, city=city, state=state, results=[])
+        # add artist and results to context
+        context.update(artist=artist, results=[])
 
-        if artist or city:
+        # make call to api function
+        if artist:
             try:
-                context["results"] = search_concerts(artist, city, state)
+                context["results"] = search_concerts(artist)
             except requests.RequestException:
                 context["error"] = "Couldn't load concerts. Try again."
 
         return context
+
+
+class ConcertSaveView(View):
+    """Saves a search result as an upcoming Concert"""
+
+    def post(self, request):
+        """retrieve data from POST request, convert to new model objects"""
+        data = request.POST
+        date = parse_date(data.get("date", ""))
+
+        # if artist/venue/opener exists in database, get it, else make new object
+        artist, _ = Artist.objects.get_or_create(name=data["artist"])
+        venue, _ = Venue.objects.get_or_create(
+            name=data["venue"],
+            city=data.get("city", ""),
+            state=data.get("state", ""),
+        )
+
+        # check if concert has opener first
+        if data.get("opener"):
+            opener, _ = Artist.objects.get_or_create(name=data["opener"])
+        else:
+            opener = None
+
+        # create new Concert object
+        Concert.objects.create(
+            artist=artist,
+            opener=opener,
+            venue=venue,
+            date=date,
+            is_upcoming=True,
+        )
+        return redirect("saved")
 
 
 
