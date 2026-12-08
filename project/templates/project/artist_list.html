@@ -8,12 +8,23 @@
     </div>
 </section>
 
+<form action="" method="GET">
+    <input placeholder="Search for artist" type="text" name="artist" list="artists" autocomplete="off" {% if searched_artist %}value="{{searched_artist}}"{% endif %}>
+    <datalist id="artists">
+        {% for artist in artists %}
+        <option value="{{ artist.name }}"></option>
+        {% endfor %}
+    </datalist>
+    <input type="submit" value="Search">
+    <a href="{% url "artist_list" %}">See all</a>
+</form>
+
 <section class="artist-grid" aria-label="Artists">
     {% for a in artists %}
     <article class="artist-card">
         <div class="artist-monogram" aria-hidden="true">{{ a.name|first|upper }}</div>
         <div class="artist-details">
-            <h3>{{ a.name }}</h3>
+            <h3><a href="{% url 'artist' a.pk %}">{{ a.name }}</a></h3>
             <p>{{ a.genre|default:"Genre not listed" }}</p>
         </div>
         <div class="times-seen">

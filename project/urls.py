@@ -22,6 +22,7 @@ urlpatterns = [
     path('artists', ArtistListView.as_view(), name="artist_list"), # all artists
     path('search', ConcertSearchView.as_view(), name="search"), # search for concerts
     path('save_concert', ConcertSaveView.as_view(), name="save_concert"), # save concert
+    path('artist/<int:pk>', ArtistDetailView.as_view(), name="artist"), # artist detail
 
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 

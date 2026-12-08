@@ -17,14 +17,15 @@ class ConcertListView(ListView):
     model = Concert
     template_name = "project/index.html"
     context_object_name = "concerts"
+    paginate_by = 2
 
     def get_context_data(self, **kwargs):
         """returns data to be used in template"""
 
+        # provides all artists/venues to template
         context = super().get_context_data(**kwargs)
         context["artists"] = Artist.objects.all()
         context["venues"] = Venue.objects.all()
-        print(context["artists"])
 
         # get active filters from url
         context["selected_artist"] = self.request.GET.get("artist")
@@ -79,52 +80,28 @@ class ArtistListView(ListView):
     template_name = "project/artist_list.html"
     context_object_name = "artists"
 
+    def get_context_data(self, **kwargs):
+        """provides context data to be used in template"""
+        context = super().get_context_data(**kwargs)
+        context["searched_artist"] = self.request.GET.get("artist")
+        return context
+
     def get_queryset(self):
         """limit to artists of past concerts"""
+
+        # allow for artist search
+        if "artist" in self.request.GET:
+            search = self.request.GET["artist"]
+            if search:
+                return Artist.objects.filter(name=search)
 
         headliners = Artist.objects.filter(concerts__is_upcoming=False)
         openers = Artist.objects.filter(opening_concerts__is_upcoming=False)
 
+        # union to account for openers and headliners w/o duplicates
         seen_artists = headliners.union(openers).order_by("name")
+
         return seen_artists
-
-
-# class ConcertCreateView(View):
-
-#     model = Concert
-#     template_name = "project/create_concert_form.html"
-
-#     def get_context_data(self, **kwargs):
-#         """returns data to be used in template"""
-
-#         context = super().get_context_data(**kwargs)
-#         context["artists"] = Artist.objects.all()
-#         context["venues"] = Venue.objects.all()
-#         return context
-
-#     def post(self, request):
-#         data = request.POST
-
-#         if "existing_artist" in data:
-#             artist = data["existing_artist"]
-
-#         if "new_artist" in data:
-#             artist = data.get("new_artist", "")
-
-
-
-
-
-#         Concert.objects.create(
-#             artist=artist,
-#             opener=opener,
-#             venue=venue,
-#             date=date,
-#             is_upcoming=True,
-#         )
-
-
-        
 
 class ConcertCreateView(CreateView):
     """View to create new Concert instance"""
@@ -134,6 +111,7 @@ class ConcertCreateView(CreateView):
     is_upcoming = False
 
     def get_context_data(self, **kwargs):
+        """provide context variables to be used in template"""
         context = super().get_context_data(**kwargs)
         context.setdefault("artist_form", CreateArtistForm())   # new artist form
         context.setdefault("venue_form", CreateVenueForm())     # new venue form
@@ -149,7 +127,6 @@ class ConcertCreateView(CreateView):
         # pull files from django
         files = self.request.FILES.getlist('image')
         caption = self.request.POST.get("caption", "")
-        print("MY FILES: ", files)
 
         # create Photo object for each added file
         for img in files:
@@ -164,6 +141,7 @@ class ConcertCreateView(CreateView):
     def get_success_url(self):
         """URL to redirect to after making concert"""
 
+        # if concert is upcoming return to saved else return to home
         return reverse('saved' if self.is_upcoming else 'home')
     
 class ArtistCreateView(CreateView):
@@ -175,7 +153,7 @@ class ArtistCreateView(CreateView):
     def get_success_url(self):
         """URL to redirect to after making concert"""
 
-        # go to home
+        # stay on create concert page
         return reverse('create_concert_form')
 
 class VenueCreateView(CreateView):
@@ -187,7 +165,7 @@ class VenueCreateView(CreateView):
     def get_success_url(self):
         """URL to redirect to after making concert"""
 
-        # go to home
+        # stay on create concert page
         return reverse('create_concert_form')
 
 
@@ -214,13 +192,13 @@ class DeleteConcertView(DeleteView):
 
     def form_valid(self, form):
         """delete artists only when no remaining concerts reference them"""
-        # capture both roles before deleting the concert removes its references.
+        # capture both roles before deleting the concert removes its references
         artist_ids = {self.object.artist_id, self.object.opener_id}
         artist_ids.discard(None)
 
         response = super().form_valid(form)
         for artist in Artist.objects.filter(pk__in=artist_ids):
-            # keep artists still used as a headliner or opener elsewhere.
+            # keep artists still used as a headliner or opener elsewhere
             if not artist.concerts.exists() and not artist.opening_concerts.exists():
                 artist.delete()
 
@@ -329,7 +307,28 @@ class ConcertSaveView(View):
             date=date,
             is_upcoming=True,
         )
+
+        # return to saved page
         return redirect("saved")
+
+class ArtistDetailView(DetailView):
+    """View for an individual artist"""
+
+    model = Artist
+    template_name = "project/artist_detail.html"
+    context_object_name = "artist"
+
+    def get_context_data(self, **kwargs):
+        """provides context variables to be used in template"""
+        context = super().get_context_data(**kwargs)
+
+        context["concerts_headlined"] = self.object.concerts.select_related(
+            "venue"
+        ).order_by("-date")
+        context["concerts_opened"] = self.object.opening_concerts.select_related(
+            "artist", "venue"
+        ).order_by("-date")
+        return context
 
 
 

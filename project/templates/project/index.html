@@ -91,38 +91,29 @@
     </form>
 </section>
 
+<div class="row">
+    {% if is_paginated %}
+    <ul class="pagination">
+        {% if page_obj.has_previous %}
+        <li>
+            <span><a href="?{{query_string}}&page={{ page_obj.previous_page_number }}">Previous</a></span>
+        </li>
+        {% endif %}
+        <li class="">
+            <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.</span>
+        </li>
+        {% if page_obj.has_next %}
+        <li>
+            <span><a href="?{{query_string}}&page={{ page_obj.next_page_number }}">Next</a></span>
+        </li>
+        {% endif %}
+    </ul>
+    {% endif %}
+</div>
+
 <section class="saved-concerts concert-log" aria-label="Logged concerts">
     {% for c in concerts %}
-    <article class="saved-concert-card">
-        <div class="concert-date" aria-label="{{ c.date|date:'F j, Y' }}">
-            <span class="concert-month">{{ c.date|date:"M"|upper }}</span>
-            <strong>{{ c.date|date:"j" }}</strong>
-            <span class="concert-year">{{ c.date|date:"Y" }}</span>
-        </div>
-        <div class="concert-info">
-            <p class="concert-label">Headliner</p>
-            <h3><a href="{% url 'concert' c.pk %}">{{ c.artist }}</a></h3>
-            {% if c.opener %}
-            <p class="concert-support">with {{ c.opener }}</p>
-            {% endif %}
-            <p class="concert-venue">{{ c.venue }}{% if c.venue.city %} &middot; {{ c.venue.city }}{% if c.venue.state %}, {{ c.venue.state }}{% endif %}{% endif %}</p>
-            {% if c.notes %}
-            <p class="concert-comments">{{ c.notes }}</p>
-            {% endif %}
-            {% if c.companions %}
-            <div class="concert-meta">
-                <span>With {{ c.companions }}</span>
-            </div>
-            {% endif %}
-        </div>
-        <div class="concert-actions">
-            {% if c.rating %}
-            <span class="rating-card">{{ c.rating }} / 10</span>
-            {% else %}
-            <span class="rating-card unrated">Not rated</span>
-            {% endif %}
-        </div>
-    </article>
+    {% include "project/concert_card.html" with c=c %}
     {% empty %}
     <div class="empty-state">
         <h3>No concerts in your log yet</h3>

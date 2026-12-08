@@ -48,7 +48,7 @@ def search_concerts(artist=""):
             "month": parsed_date.strftime("%b").upper(),
             "day": parsed_date.day,
             "year": parsed_date.year,
-            "url": e.get("url", ""),
+            "url": e.get("url", ""),    # url to ticket site
         })
     return results
 

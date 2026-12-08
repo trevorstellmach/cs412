@@ -18,6 +18,7 @@ class CreateArtistForm(forms.ModelForm):
     class Meta:
         model = Artist
         fields = ['name', 'genre']
+        # force smaller text input
         widgets = {
             'name': forms.TextInput(),
             'genre': forms.TextInput(),
@@ -29,6 +30,7 @@ class CreateVenueForm(forms.ModelForm):
     class Meta:
         model = Venue
         fields = ['name', 'city', 'state']
+        # force smaller text input
         widgets = {
             'name': forms.TextInput(),
             'city': forms.TextInput(),

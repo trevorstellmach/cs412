@@ -1,0 +1,34 @@
+{% extends "project/base.html" %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Artist profile</p>
+        <h2>{{ artist.name }}</h2>
+        {% if artist.genre %}<p>{{ artist.genre }}</p>{% endif %}
+        <p>Times seen: {{ artist.times_seen }}</p>
+    </div>
+</section>
+
+<section class="artist-concert-section">
+    <h3>Headlined</h3>
+    <div class="saved-concerts">
+        {% for c in concerts_headlined %}
+        {% include "project/concert_card.html" with c=c %}
+        {% empty %}
+        <div class="empty-state">No headlined concerts yet.</div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="artist-concert-section">
+    <h3>Opened</h3>
+    <div class="saved-concerts">
+        {% for c in concerts_opened %}
+        {% include "project/concert_card.html" with c=c %}
+        {% empty %}
+        <div class="empty-state">No opening performances yet.</div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock content %}
