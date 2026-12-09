@@ -17,7 +17,7 @@ class ConcertListView(ListView):
     model = Concert
     template_name = "project/index.html"
     context_object_name = "concerts"
-    paginate_by = 2
+    paginate_by = 10
 
     def get_context_data(self, **kwargs):
         """returns data to be used in template"""

@@ -1,6 +1,8 @@
 from django.test import TestCase
 from django.urls import reverse
 from datetime import date
+from decimal import Decimal
+from .forms import CreateConcertForm
 from .models import Artist, Concert, Venue
 
 
@@ -73,3 +75,18 @@ class ConcertCreateViewTests(TestCase):
 
         self.assertRedirects(response, reverse("home"))
         self.assertFalse(Concert.objects.get().is_upcoming)
+
+    def test_create_concert_form_accepts_half_point_rating(self):
+        data = self.concert_form_data()
+        data["rating"] = "8.5"
+        form = CreateConcertForm(data)
+
+        self.assertTrue(form.is_valid(), form.errors)
+        self.assertEqual(form.cleaned_data["rating"], Decimal("8.5"))
+
+    def test_create_concert_form_rejects_non_half_point_rating(self):
+        data = self.concert_form_data()
+        data["rating"] = "8.3"
+        form = CreateConcertForm(data)
+
+        self.assertFalse(form.is_valid())

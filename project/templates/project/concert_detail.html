@@ -9,7 +9,7 @@
         <p class="eyebrow">{{ concert.date|date:"l, F j, Y" }}</p>
         <h2>{{ concert.artist }}</h2>
         {% if concert.rating %}
-        <span class="rating">{{ concert.rating }} / 10</span>
+        <span class="rating">{{ concert.rating|floatformat:"-1" }} / 10</span>
         {% else %}
         <span class="rating unrated">Not rated</span>
         {% endif %}

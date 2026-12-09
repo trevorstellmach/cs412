@@ -2,8 +2,11 @@
 # Author: Trevor Stellmach, tstell@bu.edu (12/1/26)
 # Description: defines models for project
 
-from django.db import models
+from decimal import Decimal
+
 from django.contrib.auth.models import User
+from django.core.validators import MaxValueValidator, MinValueValidator, StepValueValidator
+from django.db import models
 
 # Create your models here.
 class Artist(models.Model):
@@ -36,7 +39,17 @@ class Concert(models.Model):
     artist = models.ForeignKey(Artist, on_delete=models.CASCADE, related_name='concerts')
     opener = models.ForeignKey(Artist, null=True, blank=True, on_delete=models.SET_NULL, related_name="opening_concerts")
     venue = models.ForeignKey(Venue, on_delete=models.CASCADE)
-    rating = models.PositiveSmallIntegerField(null=True, blank=True)
+    rating = models.DecimalField(
+        max_digits=3,
+        decimal_places=1,
+        null=True,
+        blank=True,
+        validators=[
+            MinValueValidator(Decimal("0")),
+            MaxValueValidator(Decimal("10")),
+            StepValueValidator(Decimal("0.5")),
+        ],
+    )
     date = models.DateField(blank=False)
     notes = models.TextField(blank=True)
     companions = models.TextField(blank=True)

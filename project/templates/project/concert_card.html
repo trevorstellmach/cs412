@@ -22,7 +22,7 @@
     </div>
     <div class="concert-actions">
         {% if c.rating %}
-        <span class="rating-card">{{ c.rating }} / 10</span>
+        <span class="rating-card">{{ c.rating|floatformat:"-1" }} / 10</span>
         {% else %}
         <span class="rating-card unrated">Not rated</span>
         {% endif %}
