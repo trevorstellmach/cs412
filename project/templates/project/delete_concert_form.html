@@ -1,15 +1,17 @@
 <!-- project/delete_concert_form.html -->
 {% extends 'project/base.html' %}
 
+{% block title %}Delete concert | Concert Tracker{% endblock %}
+
 {% block content %}
 <section class="delete-confirmation">
-    <p class="eyebrow">Permanent action</p>
+    <p class="eyebrow">This can't be undone</p>
     <h2>Delete this concert?</h2>
-    <p>{{ concert.artist }} at {{ concert.venue }} on {{ concert.date }}</p>
+    <p>{{ concert.artist }} at {{ concert.venue }} on {{ concert.date|date:"F j, Y" }}</p>
     <form action="" method="POST">
         {% csrf_token %}
-        <input type="submit" value="Confirm Delete">
-        <a class="button-link secondary" href="{% url 'concert' concert.pk %}">Cancel</a>
+        <input type="submit" value="Delete Concert">
+        <a class="button-link secondary" href="{% url 'concert' concert.pk %}">Keep Concert</a>
     </form>
 </section>
 {% endblock %}

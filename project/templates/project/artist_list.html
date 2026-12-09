@@ -1,15 +1,17 @@
 {% extends 'project/base.html' %}
 
+{% block title %}Artist Log | Concert Tracker{% endblock %}
+
 {% block content %}
 <section class="page-heading">
     <div>
-        <p class="eyebrow">Every artist</p>
+        <p class="eyebrow">Everyone you've seen live</p>
         <h2>Artist Log</h2>
     </div>
 </section>
 
-<form action="" method="GET">
-    <input placeholder="Search for artist" type="text" name="artist" list="artists" autocomplete="off" {% if searched_artist %}value="{{searched_artist}}"{% endif %}>
+<form class="search-form" action="" method="GET">
+    <input placeholder="Search for artist" type="text" name="artist" aria-label="Artist" list="artists" autocomplete="off" {% if searched_artist %}value="{{searched_artist}}"{% endif %}>
     <datalist id="artists">
         {% for artist in artists %}
         <option value="{{ artist.name }}"></option>
@@ -34,8 +36,8 @@
     </article>
     {% empty %}
     <div class="empty-state">
-        <h3>No artists in your log yet</h3>
-        <p>Artists from past concerts will appear here.</p>
+        <h3>No records in the crate</h3>
+        <p>Artists from your past concerts will appear here.</p>
     </div>
     {% endfor %}
 </section>

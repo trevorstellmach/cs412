@@ -1,10 +1,12 @@
 <!-- project/saved.html -->
  {% extends 'project/base.html' %}
 
+{% block title %}Saved Concerts | Concert Tracker{% endblock %}
+
 {% block content %}
 <section class="page-heading">
     <div>
-        <p class="eyebrow">Upcoming performances</p>
+        <p class="eyebrow">Shows on your radar</p>
         <h2>Saved Concerts</h2>
     </div>
      <a class="button-link" href="{% url 'create_upcoming_concert_form' %}">Add Concert</a>
@@ -33,7 +35,7 @@
      {% empty %}
          <div class="empty-state">
              <h3>No saved concerts yet</h3>
-             <p>Add an upcoming show to keep it close at hand.</p>
+             <p>Add a show you're looking forward to.</p>
              <a class="button-link" href="{% url 'create_upcoming_concert_form' %}">Add Concert</a>
          </div>
      {% endfor %}

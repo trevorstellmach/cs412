@@ -1,12 +1,19 @@
 {% extends "project/base.html" %}
 
+{% block title %}{{ artist.name }} | Concert Tracker{% endblock %}
+
 {% block content %}
-<section class="page-heading">
-    <div>
-        <p class="eyebrow">Artist profile</p>
-        <h2>{{ artist.name }}</h2>
-        {% if artist.genre %}<p>{{ artist.genre }}</p>{% endif %}
-        <p>Times seen: {{ artist.times_seen }}</p>
+<section class="artist-hero">
+    <div class="artist-monogram" aria-hidden="true">{{ artist.name|first|upper }}</div>
+    <div class="artist-hero-copy">
+        {% if artist.genre %}<p class="eyebrow">{{ artist.genre }}</p>{% endif %}
+        <h2 class="artist-name">{{ artist.name }}</h2>
+        {% with seen_count=artist.times_seen %}
+        <p class="artist-times-seen">
+            <strong>{{ seen_count }}</strong>
+            <span>{% if seen_count == 1 %}time seen{% else %}times seen{% endif %}</span>
+        </p>
+        {% endwith %}
     </div>
 </section>
 

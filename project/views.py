@@ -34,6 +34,11 @@ class ConcertListView(ListView):
         context["selected_rating"] = self.request.GET.get("rating")
         context["selected_sorting"] = self.request.GET.get("sort_by")
 
+        # allow for filtering with pagination
+        params = self.request.GET.copy()
+        params.pop("page", None)
+        context["query_string"] = params.urlencode()
+
         return context
 
 

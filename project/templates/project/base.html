@@ -1,10 +1,13 @@
 <!-- project/base.html -->
 {% load static %}
 
-<html>
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
-    <title>Concert Tracker</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Concert Tracker{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'project-styles.css' %}">
 </head>
 
@@ -12,10 +15,10 @@
     <header>
         <h1><a href="{% url 'home' %}">Concert Tracker</a></h1>
         <nav aria-label="Main navigation">
-            <a href="{% url 'home' %}">Concert Log</a>
-            <a href="{% url 'artist_list' %}">Artist Log</a>
-            <a href="{% url 'saved' %}">Saved</a>
-            <a href="{% url 'search' %}">Concert Search</a>
+            <a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' or request.resolver_match.url_name == 'create_concert_form' or request.resolver_match.url_name == 'concert' and not concert.is_upcoming %}aria-current="page"{% endif %}>Concert Log</a>
+            <a href="{% url 'artist_list' %}" {% if request.resolver_match.url_name == 'artist_list' or request.resolver_match.url_name == 'artist' %}aria-current="page"{% endif %}>Artist Log</a>
+            <a href="{% url 'saved' %}" {% if request.resolver_match.url_name == 'saved' or request.resolver_match.url_name == 'create_upcoming_concert_form' or request.resolver_match.url_name == 'concert' and concert.is_upcoming %}aria-current="page"{% endif %}>Saved</a>
+            <a href="{% url 'search' %}" {% if request.resolver_match.url_name == 'search' %}aria-current="page"{% endif %}>Concert Search</a>
         </nav>
     </header>
     <main>
