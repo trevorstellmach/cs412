@@ -11,8 +11,8 @@ from django.db import models
 # Create your models here.
 class Artist(models.Model):
     """Artist model"""
-    name = models.TextField(blank=False)
-    genre = models.TextField(blank=True)
+    name = models.TextField(blank=False)    # artist name
+    genre = models.TextField(blank=True)    # artist genre
 
     def __str__(self):
         """defines string representation"""

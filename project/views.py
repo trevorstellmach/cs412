@@ -3,13 +3,17 @@
 # Description: defines view classes for project
 
 from django.shortcuts import redirect, render
+from django.db.models import Count
 from django.utils.dateparse import parse_date
 from django.views.generic import *
 from django.urls import reverse
+from decimal import Decimal
 from .models import *
 from .forms import *
 import requests
 from .api import *
+import plotly
+import plotly.graph_objs as go
 
 class ConcertListView(ListView):
     """View to display list of concerts"""
@@ -33,6 +37,68 @@ class ConcertListView(ListView):
         context["selected_venue"] = self.request.GET.get("venue")
         context["selected_rating"] = self.request.GET.get("rating")
         context["selected_sorting"] = self.request.GET.get("sort_by")
+
+        # aggregate ratings from the already-filtered concert list
+        ratings = (
+            self.object_list.filter(rating__isnull=False)
+            .order_by()
+            .values("rating")
+            .annotate(concert_count=Count("pk"))
+        )
+        counts_by_rating = {
+            Decimal(str(item["rating"])): item["concert_count"]
+            for item in ratings
+        }
+        # include every valid half-point rating
+        rating_labels = [str(Decimal("0.0") + Decimal("0.5") * i) for i in range(21)]
+        rating_counts = [
+            counts_by_rating.get(Decimal(label), 0)
+            for label in rating_labels
+        ]
+        rating_chart = go.Bar(
+            x=[float(Decimal(label)) for label in rating_labels],
+            y=rating_counts,
+            showlegend=False,
+            marker_color="#ff4f93",
+            marker_line={"color": "#1c1240", "width": 1},
+            width=0.42,
+            hovertemplate="Rating: %{x}/10<br>Concerts: %{y}<extra></extra>",
+        )
+        # render chart as HTML
+        context["graph_div_rating"] = plotly.offline.plot(
+            {
+                "data": [rating_chart],
+                "layout": {
+                    "autosize": True,
+                    "height": 300,
+                    "margin": {"l": 50, "r": 16, "t": 20, "b": 50},
+                    "bargap": 0.2,
+                    "xaxis": {
+                        "title": "Rating (out of 10)",
+                        "dtick": 1,
+                        "range": [-0.5, 10.5],
+                        "gridcolor": "#e6d9ed",
+                        "zerolinecolor": "#594f7c",
+                    },
+                    "yaxis": {
+                        "title": "Number of concerts",
+                        "rangemode": "tozero",
+                        "gridcolor": "#e6d9ed",
+                        "zerolinecolor": "#594f7c",
+                    },
+                    "paper_bgcolor": "#fdf4ff",
+                    "plot_bgcolor": "#fdf4ff",
+                    "font": {
+                        "color": "#1c1240",
+                        "family": "Figtree, Avenir Next, Segoe UI, sans-serif",
+                    },
+                },
+            },
+            auto_open=False,
+            output_type="div",
+            config={"responsive": True, "displayModeBar": False},
+        )
+        context["rating_distribution_counts"] = rating_counts
 
         # allow for filtering with pagination
         params = self.request.GET.copy()
@@ -237,6 +303,8 @@ class ConcertLogView(UpdateView):
         context = super().get_context_data(**kwargs)
         context["artists"] = Artist.objects.all()
         context["venues"] = Venue.objects.all()
+        context["artist_form"] = CreateArtistForm()
+        context["venue_form"] = CreateVenueForm()
         return context
 
     def form_valid(self, form):

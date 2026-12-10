@@ -6,10 +6,11 @@ import requests
 from datetime import date
 from django.conf import settings
 
+# Jambase API url
 BASE_URL = "https://api.data.jambase.com/v3/events"
 
 def search_concerts(artist=""):
-    """returns list of concerts for a city or artist"""
+    """returns list of concerts for an artist"""
 
     # API parameters
     params = {

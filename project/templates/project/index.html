@@ -1,5 +1,6 @@
 <!-- project/index.html -->
 {% extends 'project/base.html' %}
+{% load static %}
 
 {% block title %}Concert Log | Concert Tracker{% endblock %}
 
@@ -77,6 +78,24 @@
     </form>
 </section>
 
+<section class="rating-distribution" aria-labelledby="rating-distribution-title">
+    <div class="rating-distribution-header">
+        <h3 id="rating-distribution-title">Rating distribution</h3>
+        <button
+            id="rating-chart-toggle"
+            class="button-link secondary"
+            type="button"
+            aria-controls="rating-chart"
+            aria-expanded="true"
+            hidden>
+            Hide graph
+        </button>
+    </div>
+    <div id="rating-chart">
+        {{ graph_div_rating|safe }}
+    </div>
+</section>
+
 <div class="row">
     {% if is_paginated %}
     <ul class="pagination" aria-label="Concert log pages">
@@ -108,25 +127,6 @@
     </div>
     {% endfor %}
 </section>
+<script src="{% static 'project-chart.js' %}" defer></script>
 {% endblock %}
-
-<div class="row">
-    {% if is_paginated %}
-    <ul class="pagination" aria-label="Concert log pages">
-        {% if page_obj.has_previous %}
-        <li>
-            <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.previous_page_number }}">Previous</a>
-        </li>
-        {% endif %}
-        <li class="pagination-status">
-            <span>Page <strong>{{ page_obj.number }}</strong> of {{ page_obj.paginator.num_pages }}</span>
-        </li>
-        {% if page_obj.has_next %}
-        <li>
-            <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.next_page_number }}">Next</a>
-        </li>
-        {% endif %}
-    </ul>
-    {% endif %}
-</div>
 

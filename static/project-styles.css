@@ -446,7 +446,7 @@ main>form:not([class]) input[type="text"] {
 /* ---------- Filters + pagination ---------- */
 
 .filter-panel {
-    margin-bottom: 2rem;
+    margin-bottom: 1.25rem;
     padding: 1.25rem 1.5rem 1.5rem;
     border: 1px solid rgb(253 244 255 / .18);
     border-radius: .75rem;
@@ -498,7 +498,7 @@ main>form:not([class]) input[type="text"] {
     align-items: center;
     flex-wrap: wrap;
     gap: .9rem;
-    margin: 0 0 2rem;
+    margin: 0 0 1.25rem;
     padding: 0;
     list-style: none;
 }
@@ -837,6 +837,37 @@ main>form:not([class]) input[type="text"] {
 
 main>.model-form {
     max-width: 36rem;
+}
+
+.rating-distribution {
+    margin: 0 0 1.25rem;
+    padding: 1rem 1.25rem .25rem;
+    border-top: 4px solid var(--magenta);
+    border-radius: .75rem;
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.rating-distribution-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: .75rem;
+    border-bottom: 1px solid #e6d9ed;
+}
+
+.rating-distribution h3 {
+    font-size: 1.6rem;
+}
+
+.rating-distribution .plotly-graph-div {
+    width: 100% !important;
+}
+
+.rating-distribution [hidden] {
+    display: none;
 }
 
 .model-form table,
