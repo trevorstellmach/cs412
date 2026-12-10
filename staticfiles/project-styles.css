@@ -1,0 +1,999 @@
+/* ==========================================================================
+   Concert Tracker: "Ticket stubs under stage lights"
+   Concerts are tickets, artists are records, show details are a setlist.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Figtree:wght@400;500;700&display=swap");
+
+:root {
+    --stage: #1c1450;
+    /* house lights down */
+    --stage-deep: #120c38;
+    --paper: #fdf4ff;
+    /* ticket stock */
+    --ink: #1c1240;
+    --ink-soft: #594f7c;
+    --magenta: #ff4f93;
+    /* gel lights */
+    --marigold: #ffc53d;
+    --aqua: #52dbe0;
+    --red: #b3174a;
+
+    --display: "Big Shoulders Display", "Oswald", "Arial Narrow", Impact, sans-serif;
+    --body: "Figtree", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+
+    --stub: 7.5rem;
+    /* width of the tear-off ticket stub */
+    --notch: 0.75rem;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--stage-deep);
+    color-scheme: dark;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--paper);
+    font: 400 1rem/1.55 var(--body);
+    /* two spotlights over a dark stage */
+    background:
+        radial-gradient(ellipse 45rem 32rem at 8% -4rem, rgb(255 79 147 / .38), transparent 70%),
+        radial-gradient(ellipse 45rem 32rem at 92% -4rem, rgb(82 219 224 / .28), transparent 70%),
+        linear-gradient(var(--stage), var(--stage-deep) 60rem) var(--stage-deep);
+    background-repeat: no-repeat;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 900;
+    line-height: 1;
+    text-wrap: balance;
+}
+
+p {
+    margin: 0;
+}
+
+img {
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-underline-offset: .2em;
+}
+
+:focus-visible {
+    outline: 3px solid var(--aqua);
+    outline-offset: 3px;
+}
+
+main {
+    width: min(66rem, 100% - 2rem);
+    margin: 0 auto;
+    padding: 2.5rem 0 5rem;
+}
+
+/* ---------- Header ---------- */
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding: 1.25rem max(1rem, (100% - 66rem) / 2) 2.5rem;
+    position: relative;
+}
+
+/* equalizer strip */
+header::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 1.1rem;
+    background: linear-gradient(90deg, var(--magenta), var(--marigold), var(--aqua), var(--magenta));
+    -webkit-mask: var(--bars);
+    mask: var(--bars);
+    --bars:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='18'%3E%3Cpath d='M0 10h5v8H0zM8 4h5v14H8zM16 8h5v10h-5zM24 0h5v18h-5zM32 11h5v7h-5zM40 6h5v12h-5zM48 13h5v5h-5zM56 2h5v16h-5zM64 9h5v9h-5zM72 14h5v4h-5z'/%3E%3C/svg%3E") bottom left / 80px 18px repeat-x;
+}
+
+header h1 {
+    font-size: clamp(2rem, 5vw, 2.75rem);
+}
+
+header h1 a {
+    text-decoration: none;
+    text-shadow: 3px 3px 0 var(--magenta);
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+}
+
+nav a {
+    padding: .45rem .9rem;
+    border-radius: 99px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+nav a:hover {
+    background: var(--paper);
+    color: var(--ink);
+}
+
+nav a[aria-current="page"] {
+    background: var(--paper);
+    color: var(--ink);
+}
+
+/* ---------- Page headings ---------- */
+
+.page-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.page-heading h2,
+.detail-heading h2 {
+    font-size: clamp(3rem, 10vw, 5.5rem);
+    overflow-wrap: anywhere;
+}
+
+.eyebrow {
+    color: var(--marigold);
+    font-weight: 700;
+}
+
+/* ---------- Buttons ---------- */
+
+.button-link,
+input[type="submit"] {
+    display: inline-block;
+    padding: .65rem 1.25rem;
+    border: 2px solid var(--ink);
+    border-radius: .4rem;
+    background: var(--marigold);
+    color: var(--ink);
+    box-shadow: 4px 4px 0 var(--magenta);
+    /* off-register screen print */
+    font: 700 1rem/1.2 var(--body);
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button-link:hover,
+input[type="submit"]:hover {
+    background: #ffd770;
+}
+
+.button-link:active,
+input[type="submit"]:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--magenta);
+}
+
+.button-link.secondary {
+    background: var(--paper);
+    box-shadow: 4px 4px 0 var(--aqua);
+}
+
+.button-link.danger,
+.delete-confirmation input[type="submit"] {
+    background: var(--red);
+    color: #fff;
+    box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* ---------- Form fields ---------- */
+
+input:not([type="submit"], [type="checkbox"], [type="radio"], [type="hidden"]),
+select,
+textarea {
+    width: 100%;
+    max-width: 100%;
+    padding: .6rem .75rem;
+    border: 2px solid var(--ink);
+    border-radius: .4rem;
+    background: #fff;
+    color: var(--ink);
+    color-scheme: light;
+    font: 500 1rem/1.3 var(--body);
+}
+
+textarea {
+    min-height: 7rem;
+    resize: vertical;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: var(--magenta);
+}
+
+input[type="file"]::file-selector-button {
+    margin-right: .75rem;
+    padding: .3rem .7rem;
+    border: 0;
+    border-radius: .25rem;
+    background: var(--ink);
+    color: var(--paper);
+    font: 700 .85rem var(--body);
+    cursor: pointer;
+}
+
+/* Search bars (concert search + artist log) */
+.search-form,
+main>form:not([class]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .9rem;
+    margin-bottom: 2.5rem;
+}
+
+.search-form input[type="text"],
+main>form:not([class]) input[type="text"] {
+    flex: 1 1 14rem;
+    width: auto;
+    padding: .8rem 1.2rem;
+    border-radius: 99px;
+}
+
+.error-message,
+.errorlist {
+    padding: .7rem 1rem;
+    border-radius: .4rem;
+    background: #ffe0ea;
+    color: var(--red);
+    font-weight: 700;
+}
+
+.error-message {
+    margin-bottom: 1.5rem;
+}
+
+.errorlist {
+    margin: 0 0 .5rem;
+    list-style: none;
+}
+
+/* ---------- Concert tickets ---------- */
+
+.saved-concerts {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.saved-concert-card {
+    --tint: var(--magenta);
+    display: grid;
+    grid-template-columns: var(--stub) minmax(0, 1fr) auto;
+    border-radius: .75rem;
+    background: var(--paper);
+    color: var(--ink);
+    color-scheme: light;
+    /* punch the two notches where the stub tears off */
+    -webkit-mask:
+        radial-gradient(circle var(--notch) at var(--stub) 0, #0000 97%, #000) top / 100% 51% no-repeat,
+        radial-gradient(circle var(--notch) at var(--stub) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+    mask:
+        radial-gradient(circle var(--notch) at var(--stub) 0, #0000 97%, #000) top / 100% 51% no-repeat,
+        radial-gradient(circle var(--notch) at var(--stub) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+}
+
+.saved-concert-card:nth-of-type(3n+2) {
+    --tint: var(--marigold);
+}
+
+.saved-concert-card:nth-of-type(3n) {
+    --tint: var(--aqua);
+}
+
+.concert-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem .5rem;
+    border-right: 3px dashed var(--ink);
+    border-radius: .75rem 0 0 .75rem;
+    background: var(--tint);
+    font-family: var(--display);
+    font-weight: 700;
+    line-height: 1;
+}
+
+.concert-month {
+    font-size: 1.4rem;
+}
+
+.concert-date strong {
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: .95;
+}
+
+.concert-year {
+    font-size: 1.05rem;
+}
+
+.concert-info {
+    padding: 1.1rem 1.5rem;
+    overflow-wrap: anywhere;
+}
+
+.concert-label {
+    color: var(--ink-soft);
+    font-size: .8rem;
+    font-weight: 500;
+}
+
+.concert-info h3 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.concert-info h3 a {
+    text-decoration: none;
+}
+
+.concert-info h3 a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--magenta);
+}
+
+.concert-support {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.concert-venue {
+    margin-top: .4rem;
+    color: var(--ink-soft);
+}
+
+.concert-comments {
+    margin-top: .75rem;
+    max-width: 60ch;
+    padding: .5rem .75rem;
+    border-radius: .3rem;
+    background: #efe2fa;
+    font-style: italic;
+}
+
+.concert-meta {
+    margin-top: .6rem;
+    font-size: .9rem;
+    font-weight: 700;
+}
+
+.concert-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .9rem;
+    min-width: 10rem;
+    padding: 1rem 1.25rem;
+}
+
+/* rating as an ink hand stamp */
+.rating-card,
+.rating {
+    display: inline-block;
+    padding: .35rem .8rem;
+    border: 3px double currentColor;
+    border-radius: 50%/40%;
+    color: var(--red);
+    font: 900 1.7rem/1.2 var(--display);
+    white-space: nowrap;
+    transform: rotate(-7deg);
+}
+
+.rating-card.unrated {
+    border: 2px dashed currentColor;
+    color: var(--ink-soft);
+    font: 500 .85rem/1.4 var(--body);
+}
+
+.concert-remove {
+    color: var(--red);
+    font-size: .9rem;
+    font-weight: 700;
+}
+
+/* ---------- Empty states ---------- */
+
+.empty-state {
+    padding: 3rem 1.5rem;
+    border: 3px dashed rgb(253 244 255 / .35);
+    border-radius: .75rem;
+    text-align: center;
+}
+
+.empty-state h3 {
+    font-size: 2.2rem;
+}
+
+.empty-state p {
+    margin-top: .4rem;
+}
+
+.empty-state .button-link {
+    margin-top: 1.25rem;
+}
+
+/* ---------- Filters + pagination ---------- */
+
+.filter-panel {
+    margin-bottom: 1.25rem;
+    padding: 1.25rem 1.5rem 1.5rem;
+    border: 1px solid rgb(253 244 255 / .18);
+    border-radius: .75rem;
+    background: rgb(253 244 255 / .07);
+}
+
+.filter-panel h3 {
+    margin-bottom: .75rem;
+    font-size: 1.6rem;
+}
+
+/* turn the filter table into a responsive grid */
+.filter-form table,
+.filter-form tbody,
+.filter-form tr,
+.filter-form th,
+.filter-form td {
+    display: block;
+    width: 100%;
+    padding: 0;
+}
+
+.filter-form tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 1rem;
+}
+
+.filter-form th {
+    margin-bottom: .3rem;
+    text-align: left;
+    font-size: .9rem;
+}
+
+.filter-form tr:last-child {
+    grid-column: 1 / -1;
+}
+
+.filter-form .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-top: .25rem;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .9rem;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    list-style: none;
+}
+
+.pagination a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 7rem;
+    padding: .65rem 1rem;
+    border: 2px solid var(--ink);
+    border-radius: .4rem;
+    background: var(--marigold);
+    color: var(--ink);
+    box-shadow: 4px 4px 0 var(--magenta);
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease;
+}
+
+.pagination a:hover {
+    transform: translate(2px, 2px);
+    background: var(--aqua);
+    color: var(--ink);
+    box-shadow: 2px 2px 0 var(--magenta);
+}
+
+.pagination-status {
+    padding: .55rem .9rem;
+    border: 1px dashed var(--aqua);
+    border-radius: .35rem;
+    color: var(--paper);
+    font-weight: 700;
+}
+
+.pagination-status strong {
+    color: var(--marigold);
+    font: 900 1.25rem/1 var(--display);
+}
+
+/* ---------- Artists as records ---------- */
+
+.artist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: 1.25rem;
+}
+
+.artist-grid .empty-state {
+    grid-column: 1 / -1;
+}
+
+.artist-card {
+    --tint: var(--magenta);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 1rem;
+    border-radius: .5rem;
+    background: var(--paper);
+    color: var(--ink);
+    text-align: center;
+}
+
+.artist-card:nth-of-type(3n+2) {
+    --tint: var(--marigold);
+}
+
+.artist-card:nth-of-type(3n) {
+    --tint: var(--aqua);
+}
+
+.artist-monogram {
+    display: grid;
+    place-items: center;
+    width: 10rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    /* centre label, then grooves */
+    background:
+        radial-gradient(circle, var(--tint) 0 33%, #0000 33.5%),
+        conic-gradient(from 20deg, #0000, #ffffff30 40deg, #0000 80deg 180deg, #ffffff30 220deg, #0000 260deg),
+        repeating-radial-gradient(circle, #15101f 0 2px, #2d2640 3px 4px);
+    font: 900 2.4rem/1 var(--display);
+    transition: transform .8s ease;
+}
+
+.artist-hero {
+    --tint: var(--magenta);
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.25rem, 4vw, 3rem);
+    margin-bottom: 4rem;
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+    border-radius: .75rem;
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.artist-hero .artist-monogram {
+    width: clamp(7rem, 15vw, 10rem);
+}
+
+.artist-hero-copy {
+    min-width: 0;
+}
+
+.artist-hero .eyebrow {
+    color: var(--red);
+}
+
+.artist-name {
+    margin: .25rem 0 1.25rem;
+    font-size: clamp(3.5rem, 10vw, 7rem);
+    line-height: .9;
+    overflow-wrap: anywhere;
+}
+
+.artist-times-seen {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .55rem;
+    padding: .5rem .9rem;
+    border: 2px solid var(--ink);
+    border-radius: .4rem;
+    background: var(--marigold);
+    box-shadow: 3px 3px 0 var(--magenta);
+    font-weight: 700;
+}
+
+.artist-times-seen strong {
+    font: 900 2rem/1 var(--display);
+}
+
+.artist-times-seen span {
+    font-size: .9rem;
+}
+
+.artist-card:hover .artist-monogram,
+.artist-card:focus-within .artist-monogram {
+    transform: rotate(120deg);
+}
+
+.artist-details h3 {
+    font-size: 1.9rem;
+    overflow-wrap: anywhere;
+}
+
+.artist-details h3 a {
+    text-decoration: none;
+}
+
+.artist-details h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+/* whole card clickable */
+.artist-details p {
+    color: var(--ink-soft);
+}
+
+.times-seen {
+    display: flex;
+    align-items: baseline;
+    gap: .35rem;
+    margin-top: auto;
+}
+
+.times-seen strong {
+    font: 900 1.8rem/1 var(--display);
+}
+
+.artist-concert-section {
+    margin-bottom: 3rem;
+}
+
+.artist-concert-section>h3 {
+    margin-bottom: 1rem;
+    font-size: 2.2rem;
+}
+
+/* ---------- Concert detail: poster + setlist ---------- */
+
+.concert-detail {
+    text-align: center;
+}
+
+.detail-heading {
+    margin-bottom: 2.5rem;
+}
+
+.detail-heading h2 {
+    margin: .25rem 0 1rem;
+    text-shadow: 5px 5px 0 var(--magenta);
+}
+
+.detail-heading .rating {
+    color: var(--marigold);
+    font-size: 2.2rem;
+}
+
+.detail-grid {
+    position: relative;
+    max-width: 36rem;
+    margin: 0 auto 3rem;
+    padding: 2rem clamp(1.25rem, 5vw, 2.5rem);
+    background: var(--paper);
+    color: var(--ink);
+    text-align: left;
+    transform: rotate(-.6deg);
+}
+
+/* gaffer tape */
+.detail-grid::before,
+.photo-gallery figure::before {
+    content: "";
+    position: absolute;
+    top: -.8rem;
+    left: 50%;
+    width: 7rem;
+    height: 1.6rem;
+    background: rgb(255 197 61 / .85);
+    transform: translateX(-50%) rotate(-3deg);
+}
+
+.detail-grid>div {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: .75rem 0;
+    border-bottom: 1px solid #d8c8e8;
+}
+
+.detail-grid>div:last-child {
+    border-bottom: 0;
+}
+
+.detail-grid dt {
+    color: var(--ink-soft);
+}
+
+.detail-grid dd {
+    margin: 0;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.photo-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.photo-gallery h3 {
+    width: 100%;
+    font-size: 2.4rem;
+}
+
+.photo-gallery figure {
+    position: relative;
+    width: min(100%, 18rem);
+    margin: 0;
+    padding: .75rem .75rem 1rem;
+    background: #fff;
+    color: var(--ink);
+    transform: rotate(2deg);
+}
+
+.photo-gallery figure:nth-of-type(even) {
+    transform: rotate(-2deg);
+}
+
+.photo-gallery img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.photo-gallery figcaption {
+    margin-top: .6rem;
+}
+
+/* ---------- Delete confirmation ---------- */
+
+.delete-confirmation {
+    max-width: 34rem;
+    margin: 2rem auto;
+    padding: 2.5rem 1.5rem;
+    border-top: .75rem solid var(--red);
+    border-radius: .75rem;
+    background: var(--paper);
+    color: var(--ink);
+    text-align: center;
+}
+
+.delete-confirmation .eyebrow {
+    color: var(--red);
+}
+
+.delete-confirmation h2 {
+    margin: .25rem 0 .75rem;
+    font-size: 3rem;
+}
+
+.delete-confirmation form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-top: 1.75rem;
+}
+
+/* ---------- Create forms ---------- */
+
+.concert-creation-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+    gap: 1.5rem;
+}
+
+.model-form {
+    padding: 1.75rem;
+    border-radius: .75rem;
+    background: var(--paper);
+    color: var(--ink);
+}
+
+main>.model-form {
+    max-width: 36rem;
+}
+
+.rating-distribution {
+    margin: 0 0 1.25rem;
+    padding: 1rem 1.25rem .25rem;
+    border-top: 4px solid var(--magenta);
+    border-radius: .75rem;
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.rating-distribution-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: .75rem;
+    border-bottom: 1px solid #e6d9ed;
+}
+
+.rating-distribution h3 {
+    font-size: 1.6rem;
+}
+
+.rating-distribution .plotly-graph-div {
+    width: 100% !important;
+}
+
+.rating-distribution [hidden] {
+    display: none;
+}
+
+.model-form table,
+.model-form tbody,
+.model-form tr,
+.model-form th,
+.model-form td {
+    display: block;
+    width: 100%;
+    padding: 0;
+}
+
+.model-form th {
+    margin-bottom: .3rem;
+    text-align: left;
+}
+
+.model-form td {
+    margin-bottom: 1rem;
+}
+
+.model-form label {
+    display: block;
+    margin-bottom: .3rem;
+    font-weight: 700;
+}
+
+.model-form .post-fields>input {
+    margin-bottom: 1rem;
+}
+
+.model-form input[type="submit"] {
+    margin-top: .5rem;
+}
+
+.model-form .helptext {
+    display: block;
+    margin-top: .25rem;
+    color: var(--ink-soft);
+    font-size: .85rem;
+}
+
+.concert-creation-sidebar {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.concert-creation-sidebar h3 {
+    padding: .8rem 1.25rem;
+    border-radius: .75rem .75rem 0 0;
+    background: var(--aqua);
+    color: var(--ink);
+    font-size: 1.6rem;
+}
+
+.concert-creation-sidebar section+section h3 {
+    background: var(--magenta);
+}
+
+.compact-model-form {
+    padding: 1.25rem;
+    border-radius: 0 0 .75rem .75rem;
+}
+
+.compact-model-form input:not([type="submit"], [type="hidden"]) {
+    margin-bottom: .8rem;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 44rem) {
+    :root {
+        --stub: 5rem;
+    }
+
+    .concert-creation-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .artist-hero {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .artist-name {
+        font-size: clamp(3.25rem, 15vw, 5rem);
+    }
+
+    .concert-date strong {
+        font-size: 2.8rem;
+    }
+
+    .concert-info {
+        padding: 1rem 1.25rem;
+    }
+
+    .saved-concert-card {
+        grid-template-columns: var(--stub) minmax(0, 1fr);
+    }
+
+    .concert-date {
+        grid-row: 1 / span 2;
+    }
+
+    .concert-actions {
+        grid-column: 2;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        padding: 0 1.25rem 1.25rem;
+    }
+
+    .detail-grid>div {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .artist-monogram {
+        transition: none;
+    }
+
+    .artist-card:hover .artist-monogram,
+    .artist-card:focus-within .artist-monogram {
+        transform: none;
+    }
+}
