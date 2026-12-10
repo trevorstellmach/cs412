@@ -55,6 +55,7 @@ class ConcertListView(ListView):
             counts_by_rating.get(Decimal(label), 0)
             for label in rating_labels
         ]
+        # define chart
         rating_chart = go.Bar(
             x=[float(Decimal(label)) for label in rating_labels],
             y=rating_counts,
@@ -395,6 +396,7 @@ class ArtistDetailView(DetailView):
         """provides context variables to be used in template"""
         context = super().get_context_data(**kwargs)
 
+        # retrieve only headlined shows and opened shows using related_name
         context["concerts_headlined"] = self.object.concerts.select_related(
             "venue"
         ).order_by("-date")

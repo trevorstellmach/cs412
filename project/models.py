@@ -39,6 +39,7 @@ class Concert(models.Model):
     artist = models.ForeignKey(Artist, on_delete=models.CASCADE, related_name='concerts')
     opener = models.ForeignKey(Artist, null=True, blank=True, on_delete=models.SET_NULL, related_name="opening_concerts")
     venue = models.ForeignKey(Venue, on_delete=models.CASCADE)
+    # ratings are 0-10 in increments of 0.5
     rating = models.DecimalField(
         max_digits=3,
         decimal_places=1,
